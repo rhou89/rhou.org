@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `d46c782`
+- Current consolidated baseline: `673c956`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/40602849197`
+  `https://github.com/rhou89/rhou.org/actions/runs/49461600661`
 
 ## Ongoing task log
 
@@ -57,8 +57,10 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-10-27 | Added the November 5 virtual Pinterest ML Day talk announcement on causal retrieval policy optimization at scale, with the official registration link.                      | Formatting; Astro check; 13-page build (font-fetch warnings); generated Home/News copy, dates, categories, anchors, hrefs, metadata, and hidden-route/sitemap checks. Browser QA blocked by listener/launch restrictions.             | Deployed in `d46c782`; Pages run `40602849197`.             |
 | 2026-10-27 | Attempted the authorized ML Day news release; remote main matches the validated source before adding the announcement.                                                      | Remote tree comparison and source audit; GitHub writes require unavailable approval, CLI cannot resolve GitHub, and browser is signed out. No commit or deployment was created.                                                       | Blocked attempt; resolved by the CLI release below.         |
 | 2026-10-27 | Published the ML Day announcement using rhou89's existing GitHub CLI session.                                                                                               | Formatting; prior exact-source local check/build; CI 30-file check, 13 pages and eight fonts; live Home/News copy, date, category, anchor, href and metadata checks; Pages build/deploy success.                                      | Deployed in `d46c782`; Pages run `40602849197`.             |
-| 2026-12-14 | Added one Weight Coding Media update with the preprint and all seven supplied links. Home links to the latest News entry.                                                   | Formatting and Astro checks passed. Built 13 pages with font warnings. Checked generated anchors, hrefs, filters, metadata and sitemap. Estimated wrapping with cached fonts. Browser preview blocked.                                | local only                                                  |
+| 2026-12-14 | Added one Weight Coding Media update with the preprint and all seven supplied links. Home links to the latest News entry.                                                   | Formatting and Astro checks passed. Built 13 pages with font warnings. Checked generated anchors, hrefs, filters, metadata and sitemap. Estimated wrapping with cached fonts. Browser preview blocked.                                | Deployed in `673c956`. Pages run `49461600661`.             |
 | 2026-12-14 | Started a static local preview of Home and News with the eight cached site fonts.                                                                                           | Both routes and their assets returned HTTP 200. Verified the homepage link, News anchor and eight external links. The browser disconnected during visual inspection.                                                                  | local only                                                  |
+| 2026-12-15 | Verified the Weight Coding Media release on Home and News.                                                                                                                  | Confirmed both Pages jobs, the live homepage link, News anchor and eight source links.                                                                                                                                                | Deployed in `673c956`. Pages run `49461600661`.             |
+| 2026-12-15 | Featured the Weight Coding preprint after the KDD paper on Home and Publications.                                                                                           | Verified authorship, order, links, metadata and sitemap. Formatting, Astro check and 13-page build passed with font warnings. WebKit with cached fonts showed zero desktop/mobile overflow in both themes.                            | local only                                                  |
 
 ## Milestones
 
@@ -88,22 +90,17 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | `bce5ea1` | Updated the homepage display name and added the official KDD 2026 awards source.                                       |
 | `3961f4a` | Published third-party Pin-SCALE coverage with Chinese WeChat and English GitHub source links.                          |
 | `d46c782` | Published the upcoming Pinterest ML Day 2026 talk announcement and official registration link.                         |
+| `673c956` | Published Weight Coding media coverage on Home and News.                                                               |
 
 ## Current test baseline
 
-The `d46c782` content release was verified on 2026-10-27:
+The `673c956` News release was verified on 2026-12-15.
 
-- Formatting passed. The release source matches the previously checked local
-  source. CI Astro diagnostics reported 30 files with zero errors, warnings,
-  or hints; the production build generated 13 pages and eight self-hosted fonts.
-- Live Home and News return HTTP 200 and include the ML Day announcement dated
-  October 27, 2026. The News entry uses Talks, links to official registration,
-  and is reachable through the homepage's stable News anchor.
-- News contains sixteen entries, including three Talks entries. Copy, dates,
-  category, anchors, exact hrefs, canonical URLs, and robots metadata passed
-  generated-output and live checks. Desktop/mobile browser QA was blocked
-  locally and was not repeated for this content-only release.
-- Both build and deploy succeeded in Pages run `40602849197`.
+- Both build and deploy succeeded in Pages run `49461600661`. CI produced 13
+  pages and eight self-hosted fonts.
+- The homepage links to the December 14 Weight Coding Media update on News.
+  The live entry includes the preprint and seven coverage links.
+- The separate Weight Coding publication entry is not part of this release.
 
 ### Earlier full-site baseline
 
