@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `5e21735`
+- Current consolidated baseline: `5245742`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/49646865705`
+  `https://github.com/rhou89/rhou.org/actions/runs/50221607177`
 
 ## Ongoing task log
 
@@ -62,9 +62,10 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-12-15 | Verified the Weight Coding Media release on Home and News.                                                                                                                  | Confirmed both Pages jobs, the live homepage link, News anchor and eight source links.                                                                                                                                                | Deployed in `673c956`. Pages run `49461600661`.             |
 | 2026-12-15 | Featured the Weight Coding preprint after the KDD paper on Home and Publications.                                                                                           | Verified authorship, order, links, metadata and sitemap. Formatting, Astro check and 13-page build passed with font warnings. WebKit with cached fonts showed zero desktop/mobile overflow in both themes.                            | Deployed in `5e21735`. Pages run `49646865705`.             |
 | 2026-12-15 | Released Weight Coding from an isolated checkout. The user pushed the prepared commit after the integration denied writes.                                                  | Confirmed the main commit and file, both Pages jobs, and live Home and Publications links, authorship, titles, canonicals and robots metadata.                                                                                        | Deployed in `5e21735`. Pages run `49646865705`.             |
-| 2026-12-17 | Added Research Notes navigation, a revision timeline, topic filters and an HTML reader for SU3_QSTH. Prepared an offline preview.                                           | Formatting, Astro check and 15-page build with local KaTeX and font-fetch warnings. WebKit with cached fonts passed 32 views, filter tests and link checks. Verified all 301 math spans, six figures and six DOIs.                    | local only                                                  |
-| 2026-12-17 | Simplified SU3_QSTH topics to Quantum Physics and Topological Insulator, documented topic reuse and refreshed the preview.                                                  | Formatting, Astro check and 15-page build with font warnings. Verified both topic links, direct filters and eight desktop/mobile WebKit views in both themes with cached fonts.                                                       | local only                                                  |
-| 2026-12-17 | Shortened the Research Notes introduction and prepared the first note for publication.                                                                                      | Formatting, Astro diagnostics and 15-page build with local font warnings passed. Verified the exact introduction, 32 WebKit views with cached fonts, math, figures, links and sitemap.                                                | local only                                                  |
+| 2026-12-17 | Added Research Notes navigation, a revision timeline, topic filters and an HTML reader for SU3_QSTH. Prepared an offline preview.                                           | Formatting, Astro check and 15-page build with local KaTeX and font-fetch warnings. WebKit with cached fonts passed 32 views, filter tests and link checks. Verified all 301 math spans, six figures and six DOIs.                    | Deployed in `5245742`. Pages run `50221607177`.             |
+| 2026-12-17 | Simplified SU3_QSTH topics to Quantum Physics and Topological Insulator, documented topic reuse and refreshed the preview.                                                  | Formatting, Astro check and 15-page build with font warnings. Verified both topic links, direct filters and eight desktop/mobile WebKit views in both themes with cached fonts.                                                       | Deployed in `5245742`. Pages run `50221607177`.             |
+| 2026-12-17 | Published Research Notes and SU3_QSTH with the shorter introduction from an isolated checkout of main.                                                                      | Formatting, Astro check, 15-page build, 32 WebKit views and both Pages jobs passed. Verified the introduction, both filters, contents links, rendered math, six images and metadata live.                                             | Deployed in `5245742`. Pages run `50221607177`.             |
+| 2026-12-17 | Shortened the desktop and mobile navigation label to Notes. Preserved the Research notes heading and URL.                                                                   | Formatting, Astro check and 15-page build passed with font warnings. Checked both links, metadata and 32 WebKit views with cached fonts. No horizontal overflow.                                                                      | local only                                                  |
 
 ## Milestones
 
@@ -96,19 +97,27 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | `d46c782` | Published the upcoming Pinterest ML Day 2026 talk announcement and official registration link.                         |
 | `673c956` | Published Weight Coding media coverage on Home and News.                                                               |
 | `5e21735` | Featured Weight Coding after the KDD paper on Home and Publications.                                                   |
+| `5245742` | Launched Research Notes with topic filters and the SU3_QSTH HTML reader.                                               |
 
 ## Current test baseline
 
-The `5e21735` publication release was verified on 2026-12-15.
+The `5245742` Research Notes release was verified on 2026-12-17.
 
-- Local formatting, Astro diagnostics and the 13-page build passed with local
-  font-fetch warnings. WebKit checks with cached fonts showed no horizontal
-  overflow at 1365×768 and 390×844 in light and dark themes on both pages.
-- Pages run `49646865705` succeeded in both build and deploy. CI reported
-  zero Astro errors, warnings or hints and built 13 pages with eight fonts.
-- Live Home and Publications each link the Weight Coding preprint once to
-  `https://arxiv.org/abs/2611.29613` and show first and corresponding
-  authorship. Titles, canonical URLs and robots metadata passed live checks.
+- Local formatting, Astro diagnostics and the 15-page build passed. Local
+  font requests failed, so WebKit used cached fonts. All eight public pages
+  passed light and dark checks at 1365×768 and 390×844 without horizontal
+  overflow. The source comparison matched all 301 math spans, six figures
+  and six DOI links. The sitemap and hidden routes passed checks.
+- Pages run `50221607177` completed both build and deploy. A clean install
+  and Astro check passed in CI. The build produced 15 pages, eight site
+  fonts and the KaTeX fonts.
+- Verified the exact introduction and both topic filters on the live index.
+  The live reader displayed math, loaded six original figures and linked
+  to six DOIs. Contents navigation, topic links, titles, canonical URLs and
+  robots metadata passed live checks.
+- The local project checkout predates several releases. This release used a
+  separate checkout based on `5e21735` and a direct push to `origin/main`
+  via VS Code. Check the remote head before preparing the next release.
 
 ### Earlier full-site baseline
 

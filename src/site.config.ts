@@ -22,7 +22,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: 'Research', href: '/research' },
   { label: 'Publications', href: '/publications' },
-  { label: 'Research Notes', href: '/notes' },
+  { label: 'Notes', href: '/notes' },
   { label: 'News', href: '/news' },
   { label: 'About', href: '/about' },
   { label: 'CV', href: '/cv' },

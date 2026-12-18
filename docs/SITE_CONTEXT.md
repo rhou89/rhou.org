@@ -96,7 +96,7 @@ with the publication record.
 | `/cv/`           | Concise web CV                                                      |
 | `/404.html`      | Branded not-found page                                              |
 
-Header navigation is `Research`, `Publications`, `Research Notes`, `News`, `About`, and `CV`,
+Header navigation is `Research`, `Publications`, `Notes`, `News`, `About`, and `CV`,
 with `Contact` linking to the homepage contact section. The footer contains
 copyright, Google Scholar, LinkedIn, and a back-to-top link. It deliberately
 has no promotional slogan.
@@ -117,8 +117,8 @@ overview of Ryan's research themes. It is not an alias or redirect for
 
 ## Research notes
 
-Ryan requested a dedicated public Research Notes tab on 2026-12-17. This
-extends the original launch navigation. The header uses its compact menu
+The desktop and mobile menus label `/notes/` as `Notes`. The page heading
+remains `Research notes`. The header uses its compact menu
 below 1024px to accommodate the extra item. The release status is tracked
 in the project log. Research remains the program overview and Publications
 remains the paper record. Work and Writing remain hidden.
