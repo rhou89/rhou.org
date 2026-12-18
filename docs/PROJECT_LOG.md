@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `3d7ed5b`
+- Current consolidated baseline: `aa5ccfb`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/50226593700`
+  `https://github.com/rhou89/rhou.org/actions/runs/50354841816`
 
 ## Ongoing task log
 
@@ -66,7 +66,8 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-12-17 | Simplified SU3_QSTH topics to Quantum Physics and Topological Insulator, documented topic reuse and refreshed the preview.                                                  | Formatting, Astro check and 15-page build with font warnings. Verified both topic links, direct filters and eight desktop/mobile WebKit views in both themes with cached fonts.                                                       | Deployed in `5245742`. Pages run `50221607177`.             |
 | 2026-12-17 | Published Research Notes and SU3_QSTH with the shorter introduction from an isolated checkout of main.                                                                      | Formatting, Astro check, 15-page build, 32 WebKit views and both Pages jobs passed. Verified the introduction, both filters, contents links, rendered math, six images and metadata live.                                             | Deployed in `5245742`. Pages run `50221607177`.             |
 | 2026-12-17 | Shortened the desktop and mobile navigation label to Notes. Preserved the Research notes heading and URL.                                                                   | Formatting, Astro check, 15-page build and 32 WebKit views passed. Verified both Pages jobs, live Home and Notes links, canonical URLs and navigation from Home.                                                                      | Deployed in `3d7ed5b`. Pages run `50226593700`.             |
-| 2026-12-18 | Added Primary’s interview on quantum representation learning to News and the homepage with links to the article and preprint.                                               | Formatting, Astro check and 15-page build passed with font warnings. WebKit with cached fonts verified links, metadata, dates, filters and zero overflow on desktop and mobile in both themes.                                        | local only                                                  |
+| 2026-12-18 | Added Primary’s interview on quantum representation learning to News and the homepage with links to the article and preprint.                                               | Formatting, Astro check and 15-page build passed with font warnings. WebKit with cached fonts verified links, metadata, dates, filters and zero overflow on desktop and mobile in both themes.                                        | Deployed in `aa5ccfb`. Pages run `50354841816`.             |
+| 2026-12-18 | Reworded the interview to lead with the Primary team. Documented the preference for leading with the outlet, host or institution in News.                                   | Formatting, Astro check and 15-page build passed. Verified the revised text, links, filters, metadata and zero overflow in eight WebKit views on Home and News.                                                                       | local only                                                  |
 
 ## Milestones
 

@@ -154,6 +154,10 @@ sentences, one category, and optional source links. The current categories are
 `Recognition`, `Talks`, `Media`, and `Adoption`; the page displays only
 categories in use.
 
+Prefer to lead with what the outlet, host, or awarding institution did,
+then connect the news to Ryan or his work. For example, “The Primary team
+interviewed me about our work on quantum representation learning.”
+
 Filtering happens in place with accessible buttons and a shareable `type` query
 parameter. Every entry also receives a stable anchor derived from its content
 filename. With JavaScript unavailable, the complete chronology remains visible.
