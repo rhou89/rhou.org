@@ -1,6 +1,6 @@
 # rhou.org site context
 
-Last consolidated: 2026-12-15
+Last consolidated: 2026-12-17
 
 ## Purpose and positioning
 
@@ -20,8 +20,8 @@ quantum technologies, with interdisciplinary research, engineering excellence,
 and technical leadership as the connecting capabilities.
 
 This is not a blog. Writing content and case studies exist in source, but the
-public product is an identity, research-theme, publication, selected-news,
-background, and contact site.
+site covers identity, research themes, publications, research notes, selected
+news, background, and contact information.
 
 ## Current public narrative
 
@@ -82,19 +82,21 @@ with the publication record.
 
 ## Information architecture
 
-### Public launch routes
+### Public routes in source
 
 | Route            | Purpose                                                             |
 | ---------------- | ------------------------------------------------------------------- |
 | `/`              | Identity, appointments, featured publications, positioning, contact |
 | `/research/`     | Visual synthesis of the connected research areas                    |
 | `/publications/` | Curated AI and Quantum publication record                           |
+| `/notes/`        | Research notes by latest revision, filterable by topic              |
+| `/notes/<slug>/` | Complete HTML research note with a stable URL                       |
 | `/news/`         | Selected recognition, talks, media, and research developments       |
 | `/about/`        | Professional narrative, appointments, principles, education         |
 | `/cv/`           | Concise web CV                                                      |
 | `/404.html`      | Branded not-found page                                              |
 
-Header navigation is `Research`, `Publications`, `News`, `About`, and `CV`,
+Header navigation is `Research`, `Publications`, `Research Notes`, `News`, `About`, and `CV`,
 with `Contact` linking to the homepage contact section. The footer contains
 copyright, Google Scholar, LinkedIn, and a back-to-top link. It deliberately
 has no promotional slogan.
@@ -112,6 +114,37 @@ from the sitemap, and marked `noindex, nofollow`.
 `/research/` was reintroduced after the initial launch as a distinct visual
 overview of Ryan's research themes. It is not an alias or redirect for
 `/publications/`, which remains the canonical paper record.
+
+## Research notes
+
+Ryan requested a dedicated public Research Notes tab on 2026-12-17. This
+extends the original launch navigation. The header uses its compact menu
+below 1024px to accommodate the extra item. The release status is tracked
+in the project log. Research remains the program overview and Publications
+remains the paper record. Work and Writing remain hidden.
+
+The index opens with “I share new results here and update each note as the
+work develops.” It uses PageIntro, a topic filter and yearly groups with dated rows.
+The newest revision appears first, with the original post date preserved
+in the reader. Topic filters use a shareable `?topic=` value. With scripts
+disabled, all notes, the contents list and the full text remain readable.
+
+Keep the topic list short. Reuse broad fields and recurring research areas
+across notes. SU3_QSTH uses `Quantum Physics` and `Topological Insulator`.
+Leave individual methods and model names in the summary or text.
+
+The first entry is `/notes/su3-qsth/`, dated December 17, 2026. It uses the
+author's TeX and six original PNG figures. Each `research note/*/note.json`
+opts one manuscript into the site and supplies the stable slug, dates,
+topics, title, lead, first section heading and image metadata. TeX source and
+print assets remain outside the public build. See the README for revisions.
+
+`src/utils/noteTex.ts` handles the first manuscript's template. The
+reader uses KaTeX at build time to serve HTML with MathML, numbered
+equations, linked cross-references, full-resolution figures and a table.
+Contents stay alongside the text on desktop and fold into a menu on mobile.
+Check each new manuscript against the source, including mathematical
+line breaks, figure labels, DOI links and fragment targets in both themes.
 
 ## News policy
 
@@ -307,7 +340,7 @@ Do not introduce arbitrary component hex values when a token already exists.
 
 - Astro 7 static site with TypeScript.
 - Tailwind CSS 4 through the Vite plugin.
-- Astro Content Collections for news, work, publications, and writing.
+- Astro Content Collections for research notes, news, work, publications, and writing.
 - Astro's image pipeline optimizes the Research-page WebP source illustrations.
 - Astro Fonts API self-hosts Fraunces, Inter, and Space Mono at build time.
 - Astro sitemap integration with explicit launch-scope exclusions.

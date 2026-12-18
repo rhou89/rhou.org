@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { formatDate } from '@/utils/formatDate';
+
+const notes = (await getCollection('notes')).map(({ id, data }) => ({
+  ...data,
+  href: '/notes/' + id + '/',
+  latest: data.updated ?? data.date,
+  thumbnail: data.preview && data.figures[data.preview],
+}));
+notes.sort((a, b) => b.latest.getTime() - a.latest.getTime() || a.title.localeCompare(b.title));
+const topics = [...new Set(notes.flatMap((note) => note.topics))].sort();
+const years = [...new Set(notes.map((note) => note.latest.getUTCFullYear()))];
+---
+
+<BaseLayout
+  title="Research notes"
+  description="Research notes by Ryan Hou, with derivations, figures, and numerical results. Browse by date or topic."
+>
+  <PageIntro
+    eyebrow="Ongoing research"
+    title="Research notes"
+    description="I share new results here and update each note as the work develops."
+  />
+
+  <section
+    aria-label="Research notes by date"
+    class="mx-auto max-w-6xl px-5 pt-8 pb-20 sm:px-8 sm:pt-10"
+    data-notes
+  >
+    <div
+      data-filters
+      hidden
+      class="border-line flex flex-wrap items-center gap-x-6 gap-y-3 border-b pb-8"
+    >
+      <span
+        id="filter-label"
+        class="text-ink-soft font-mono text-[11px] tracking-[0.16em] uppercase"
+        >Filter by topic</span
+      >
+      <div role="group" aria-labelledby="filter-label" class="flex flex-wrap gap-2">
+        {
+          ['', ...topics].map((topic) => (
+            <button
+              type="button"
+              data-topic={topic}
+              aria-pressed={!topic}
+              class="border-line text-ink-soft hover:border-signal hover:text-ink aria-pressed:border-signal aria-pressed:text-signal cursor-pointer rounded-full border px-3.5 py-2 font-mono text-xs transition-colors"
+            >
+              {topic || 'All'}
+            </button>
+          ))
+        }
+      </div>
+      <span role="status" class="sr-only"></span>
+    </div>
+
+    {
+      years.map((year) => (
+        <section
+          data-year
+          aria-labelledby={'year-' + year}
+          class="border-line grid gap-6 border-b py-10 lg:grid-cols-[9rem_1fr]"
+        >
+          <h2 id={'year-' + year} class="font-display text-ink text-3xl leading-none">
+            {year}
+          </h2>
+          <div>
+            {notes
+              .filter((note) => note.latest.getUTCFullYear() === year)
+              .map((note) => (
+                <article data-topics={JSON.stringify(note.topics)}>
+                  <a
+                    href={note.href}
+                    class="group grid items-center gap-6 md:grid-cols-[1fr_33%] md:gap-10"
+                  >
+                    <div>
+                      <p class="text-ink-soft flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] leading-5">
+                        <time
+                          class="text-ink tracking-wider uppercase"
+                          datetime={note.latest.toISOString().slice(0, 10)}
+                        >
+                          {note.updated && 'Updated '}
+                          {formatDate(note.latest, 'monthDay')}
+                        </time>
+                        <span>{note.topics.join(' · ')}</span>
+                      </p>
+                      <h3 class="font-display group-hover:text-signal text-ink mt-3 text-2xl leading-tight font-medium tracking-[-0.015em] text-balance transition-colors sm:text-[1.75rem]">
+                        {note.title}
+                      </h3>
+                      <p class="text-ink-soft mt-3 max-w-2xl text-[15px] leading-7">
+                        {note.summary}
+                      </p>
+                      <span class="text-signal mt-5 inline-block font-mono text-xs group-hover:underline">
+                        Read note →
+                      </span>
+                    </div>
+                    {note.thumbnail && (
+                      <Image
+                        src={note.thumbnail.src}
+                        alt=""
+                        width={800}
+                        quality={95}
+                        class="border-line w-full border bg-white p-2"
+                      />
+                    )}
+                  </a>
+                </article>
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  article:not([hidden]) ~ article:not([hidden]) {
+    margin-top: 2.25rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.25rem;
+  }
+</style>
+
+<script>
+  function setupNotes() {
+    const list = document.querySelector<HTMLElement>('[data-notes]');
+    const filters = list?.querySelector<HTMLElement>('[data-filters]');
+    if (!list || !filters || !filters.hidden) return;
+    const buttons = Array.from(filters.querySelectorAll<HTMLButtonElement>('[data-topic]'));
+    const entries = Array.from(list.querySelectorAll<HTMLElement>('article[data-topics]'));
+    const years = list.querySelectorAll<HTMLElement>('[data-year]');
+
+    const status = filters.querySelector('[role="status"]')!;
+    function show(topic: string) {
+      buttons.forEach((button) =>
+        button.setAttribute('aria-pressed', String(button.dataset.topic === topic)),
+      );
+      entries.forEach((entry) => {
+        entry.hidden = !!topic && !JSON.parse(entry.dataset.topics!).includes(topic);
+      });
+      years.forEach((year) => {
+        year.hidden = !year.querySelector('article:not([hidden])');
+      });
+      const count = entries.filter((entry) => !entry.hidden).length;
+      status.textContent = count + (count === 1 ? ' note' : ' notes');
+    }
+
+    const requested = new URL(location.href).searchParams.get('topic');
+    show(buttons.find((button) => button.dataset.topic === requested)?.dataset.topic ?? '');
+    filters.hidden = false;
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const topic = button.dataset.topic!;
+        show(topic);
+        const url = new URL(location.href);
+        if (topic) url.searchParams.set('topic', topic);
+        else url.searchParams.delete('topic');
+        history.replaceState(history.state, '', url);
+      }),
+    );
+  }
+
+  document.addEventListener('astro:page-load', setupNotes);
+  setupNotes();
+</script>

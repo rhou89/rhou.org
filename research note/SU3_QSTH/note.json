@@ -1,0 +1,36 @@
+{
+  "slug": "su3-qsth",
+  "source": "SU3_QSTH.tex",
+  "title": "From a spin doublet to a three-color quantum spin-tensor Hall insulator",
+  "date": "2026-12-17",
+  "topics": ["Quantum Physics", "Topological Insulator"],
+  "summary": "Two ways of pairing the same four edge channels protect a three-color flow. Their product separates the channels into two Kramers sectors.",
+  "firstSection": "From a doublet to three colors",
+  "preview": "pairing",
+  "figures": {
+    "pairing": {
+      "src": "./calc/pairing.png",
+      "alt": "The dark x state of the original doublet joins the y and z states in a triangle with flows +1, +1 and −2. Splitting z into two channels gives two distinct pairings."
+    },
+    "phase": {
+      "src": "./calc/phase.png",
+      "alt": "Four phases in the mass and splitting plane. The two sector gaps close at different masses along the dotted cut."
+    },
+    "edge": {
+      "src": "./calc/edge.png",
+      "alt": "Strip spectra at A through D show zero, one, one and two helical pairs per edge. Lower panels give the decay into the bulk and the color weights at D."
+    },
+    "wilson": {
+      "src": "./calc/wilson.png",
+      "alt": "Wilson loop phases at A through D. The reference line crosses an odd number of branches in neither sector, the positive sector, the negative sector and both sectors respectively."
+    },
+    "mixed_edge": {
+      "src": "./calc/mixed_edge.png",
+      "alt": "The two symmetry sectors cross at the open edge. Breaking the second reversal opens a gap at the coincident crossing."
+    },
+    "flake": {
+      "src": "./calc/flake.png",
+      "alt": "Both sectors of a finite sample have high probability along all four boundaries and little weight in the interior."
+    }
+  }
+}

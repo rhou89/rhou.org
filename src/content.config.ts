@@ -76,4 +76,30 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { work, publications, writing, news };
+const notes = defineCollection({
+  loader: glob({
+    base: './research note',
+    pattern: '*/note.json',
+    generateId: ({ data }) => String(data.slug),
+  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        source: z.string().regex(/^[\w.-]+\.tex$/),
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        firstSection: z.string().min(1),
+        date: z.coerce.date(),
+        updated: z.coerce.date().optional(),
+        topics: z.array(z.string().trim().min(1)).min(1),
+        preview: z.string().optional(),
+        figures: z
+          .record(z.string(), z.object({ src: image(), alt: z.string().min(1) }))
+          .default({}),
+      })
+      .refine((note) => !note.updated || note.updated >= note.date, 'Revision predates first post')
+      .refine((note) => !note.preview || note.preview in note.figures, 'Missing preview figure'),
+});
+
+export const collections = { work, publications, writing, news, notes };

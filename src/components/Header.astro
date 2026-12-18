@@ -17,7 +17,7 @@ const currentPath = Astro.url.pathname;
       </span>
     </a>
 
-    <nav class="hidden items-center gap-5 md:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">
       {
         NAV_LINKS.map((link) => {
           const isActive = currentPath === link.href || currentPath.startsWith(`${link.href}/`);
@@ -43,7 +43,7 @@ const currentPath = Astro.url.pathname;
         >Contact</a
       >
       <ThemeToggle />
-      <details class="group relative md:hidden">
+      <details class="group relative lg:hidden">
         <summary
           class="border-line text-ink grid h-9 cursor-pointer list-none place-items-center rounded-full border px-3 font-mono text-[11px] uppercase [&::-webkit-details-marker]:hidden"
           >Menu</summary

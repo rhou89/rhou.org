@@ -1,0 +1,291 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=8.2in,paperheight=11in,left=0.87in,right=0.87in,top=0.84in,bottom=0.80in,headheight=15pt,headsep=13pt,footskip=26pt]{geometry}
+\ifdefined\XeTeXversion
+  \IfFileExists{fonts/DejaVuSans.ttf}{
+    \DeclareFontFamily{TU}{qsf}{}
+    \DeclareFontShape{TU}{qsf}{m}{n}{<->"[fonts/DejaVuSans.ttf]"}{}
+    \DeclareFontShape{TU}{qsf}{b}{n}{<->"[fonts/DejaVuSans-Bold.ttf]"}{}
+    \DeclareFontShape{TU}{qsf}{bx}{n}{<->ssub*qsf/b/n}{}
+    \renewcommand{\sfdefault}{qsf}
+  }{\renewcommand{\sfdefault}{lmr}}
+\fi
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,xcolor,hyperref}
+\DeclareMathSizes{9}{10}{7}{5}
+\DeclareMathSizes{9.3}{10}{7}{5}
+\DeclareMathSizes{12}{10}{7}{5}
+\definecolor{ink}{HTML}{182F42}
+\definecolor{deep}{HTML}{006970}
+\definecolor{muted}{HTML}{4A6171}
+\definecolor{rulegray}{HTML}{BBCBD0}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,pdftitle={From a spin doublet to a three-color quantum spin-tensor Hall insulator}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\su}{\mathrm{su}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\kk}{\bm k}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\T}{\Theta}
+\newcommand{\hs}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{deep}#1\par}\nobreak}
+\newcommand{\sheet}[2]{\clearpage\pdfbookmark[1]{#2}{pg#1}{\color{deep}\sffamily\bfseries\large #1\hspace{9pt}}{\sffamily\bfseries\fontsize{18}{22}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\panel}[4]{\par\vspace{3pt}\noindent\makebox[\linewidth][c]{\includegraphics[width=#2\linewidth]{calc/#1.pdf}}\par\nobreak
+{\fontsize{9.3}{11.3}\selectfont\color{muted}\textsf{\textbf{\color{deep}Fig. #3}}\hspace{5pt}#4\par}\vspace{3pt}}
+
+\makeatletter
+\def\ps@note{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\fontsize{8.5}{10}\selectfont\color{muted}MULTIPOLE-ENCODED TOPOLOGICAL INSULATORS\hfill RESEARCH NOTE\quad / \quad 17 DEC 2026}\vskip 5pt{\color{rulegray}\hrule}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{muted}Quantum spin-tensor Hall effect\hfill Three-color construction\hspace{12pt}\textbf{\color{deep}\thepage}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{From a doublet to three colors}{pg1}
+{\sffamily\bfseries\fontsize{21}{24}\selectfont From a spin doublet to a three-color\\quantum spin-tensor Hall insulator\par}
+\vspace{3pt}
+{\large Two ways of pairing the same four edge channels protect a three-color flow. Their product separates the channels into two Kramers sectors.\par}
+
+\hs{The embedded doublet}
+Use $\hbar=1$. In the Cartesian spin-1 basis $(x,y,z)$ the dipoles and quadrupoles are
+\[
+ (F_i)_{jk}=-i\epsilon_{ijk},\qquad
+ Q_{ij}=\tfrac12\{F_i,F_j\}-\tfrac23\delta_{ij}\id_3,\qquad
+ Q_{zz}=\tfrac13\id_3-P_z,\quad P_j=\pr{j}.
+\]
+In the original spin-tensor Hall construction [1], choose $\ket{B}=(\ket{+1}+\ket{-1})/\sqrt2$,
+$\ket y=i\ket B$, $\ket x=(\ket{-1}-\ket{+1})/\sqrt2$ and $\ket z=\ket0$.
+On $(B,z)$ the operators $(F_x,2Q_{yz},2Q_{zz}+\id_3/3)$ reduce to Pauli matrices. The orthogonal state $x$ is dark. The shorthand $SU(2)\times U(1)$ describes this $2+1$ embedding, with block subgroup $S(U(2)\times U(1))\subset SU(3)$. In the $(B,z,x)$ basis a representative reversal $[(-i\sigma_y)\oplus1]K$ squares to $(-\id_2)\oplus 1$.
+
+\hs{What changes when every color carries flow?}
+On one edge count right movers positively. For a representative with definite internal channels, define the signed flow matrix $\CC=\tr_{\rm aux}(P_R-P_L)$ from the right and left channel projectors by tracing out multiplicities. The original pair gives $P_y-P_z$. For a uniaxial tensor along $z$, impose equal integer flows on $x,y$ and zero total flow. The smallest nonzero choice, up to orientation, is
+\begin{equation}
+ \CC_\star=P_x+P_y-2P_z=3Q_{zz},\qquad
+ \tr\CC_\star^2=6,\quad \tr\CC_\star^3=-6 .
+ \label{eq:flow}
+\end{equation}
+Every real Cartesian state has zero dipole. Full rank rules out a dark direction in any color basis. A general traceless quadrupole need not have this spectrum.
+\panel{pairing}{.95}{1}{Signed flow on the three physical colors and its resolution into four unit-winding channels. The two matchings project onto the $xz$ and $yz$ links. The horizontal exchange completes the triangle. Link signs and complex conjugation are given on the next page.}
+
+\hs{The obstruction on a single qutrit}
+For a momentum-reversing antiunitary $W K$ acting on color alone, $\det(WW^*)=1$ excludes $WW^*=-\id_3$. There is a stronger obstruction. Even with auxiliaries, a factorized reversal $(W\otimes V)K$ exchanging right and left movers requires
+\[
+ \CC=-W\CC^*W^\dagger .
+\]
+The eigenvalues must occur in opposite pairs, forcing one zero eigenvalue and $\tr\CC^3=0$. Equation~(\ref{eq:flow}) violates both tests. The way forward is to let the symmetry pair color and multiplicity jointly.
+
+\sheet{2}{Two pairings and their product}\label{pg:pair}
+The triangle $K_3$ is a graph of physical color pairs. Its $xz$ and $yz$ links join opposite velocities. The $xy$ link exchanges co-propagating states and must act differently. With unit-winding blocks, two copies of $z$ are needed to balance the two forward channels. The copies carry a flavor label $a,b$, shared by all colors so that the spin operators act identically on each copy.
+
+\hs{Building the antiunitaries}
+Use the six-state order $(x_a,y_a,z_a,x_b,y_b,z_b)$. On an oriented pair define $J_{ij}=\ket{j}\bra{i}-\ket{i}\bra{j}$, giving $J_{ij}\ket i=\ket j$ and $J_{ij}\ket j=-\ket i$. There are two perfect matchings from $(x_a,y_a)$ to $(z_a,z_b)$. Complete both with the same spectator pair $(x_b,y_b)$,
+\begin{align}
+ J_1&=J_{x_a z_a}+J_{y_a z_b}+J_{x_b y_b},&
+ J_2&=J_{x_a z_b}+J_{y_a z_a}+J_{x_b y_b},\nonumber\\
+ \T_i&=(J_i\otimes\id_{\rm orb})K,&
+ U&=\T_1\T_2=J_1J_2\otimes\id_{\rm orb}.
+ \label{eq:anti}
+\end{align}
+Here $K$ conjugates in the stated basis and reverses Bloch momentum. The minus sign on the return path gives $\T_i^2=J_iJ_i^*=-\id$ for either matching. These synthetic reversals differ from physical spin-1 time reversal, which squares to $+1$. In the active order $(x_a,y_a\,|\,z_a,z_b)$ let $\tau$ label the two velocity groups and $\mu$ the two entries in each group. Suppressing orbital identities gives
+\begin{equation}
+ \T_1=-i\tau_y K,\qquad \T_2=-i\tau_y\mu_x K,\qquad U=-\mu_x .
+\end{equation}
+The product exchanges $x_a$ and $y_a$, and $z_a$ and $z_b$, with a minus sign. It acts as $-\id$ on the spectators. Hence $U^2=1$, $[\T_1,U]=0$ and $\T_2=-\T_1U$. Each $U=s$ sector, $s=\pm1$, contains the active doublet
+\begin{equation}
+ \ket{r_{-s}}=(\ket{x_a}-s\ket{y_a})/\sqrt2,\qquad
+ \ket{z_{-s}}=(\ket{z_a}-s\ket{z_b})/\sqrt2 .
+ \label{eq:sectors}
+\end{equation}
+The first superposition is physical $xy$ coherence. The second is flavor coherence at fixed color $z$. Keeping $x_a,y_a$ in the same flavor makes the first coherence visible to $Q_{xy}$.
+
+\hs{Why one reversal still fails for two pairs}
+Allow a local, charge-conserving single-particle backscattering term $\psi_R^\dagger m\psi_L+\mathrm{H.c.}$ with arbitrary complex $2\times2$ matrix $m$. This tests intrinsic protection without relying on separated crossing momenta. For $J=\left(\begin{smallmatrix}0&-A\\A&0\end{smallmatrix}\right)$ with $A=\id_2$ or $\mu_x$, conjugating the off-diagonal mass Hamiltonian by $JK$ sends $m$ to $-A m^T A$. Thus
+\[
+\begin{array}{ccl}
+ \T_1 & m=-m^T &\Rightarrow\ m=a\,i\mu_y,\\
+ \T_2 & m=-\mu_xm^T\mu_x &\Rightarrow\ m=b\,\mu_z .
+\end{array}
+\]
+For equal speed $v$, each line alone gives $E=\pm\sqrt{v^2k^2+|a|^2}$ or its $b$ counterpart. Only $m=0$ obeys both. Equivalently, $U$ forbids intersector backscattering and $\T_1$ forbids the remaining scalar mass of a single Kramers pair. The claim concerns one ordinary AII reversal. A separately conserved chiral label can also forbid backscattering.
+
+\hs{Stable classification}
+For two-dimensional gapped, charge-conserving free fermions with fixed on-site $U$ and $\T_1$, the projectors $(\id+sU)/2$ split the occupied bundle into two independent class AII bundles [2,3]. Each has one stable strong parity. Removing $U$ allows the bundles to mix,
+\begin{equation}
+ (\nu_+,\nu_-)\in\ZZ_2\oplus\ZZ_2
+ \quad\longmapsto\quad \nu_{\rm AII}=\nu_++\nu_-\pmod 2 .
+ \label{eq:class}
+\end{equation}
+Thus $(1,1)$ is trivial under either reversal alone. Both single-sector phases remain nontrivial. We fix the sign of $U$ in Eq.~(\ref{eq:anti}). Reversing it relabels the sectors. A boundary preserving only $U$ permits a scalar mass inside each pair, since $U$ assigns the same sign to both velocities.
+
+\sheet{3}{A lattice representative and its four phases}
+Take two orbitals $A,B$ per cell, with orbital Pauli matrices $\sigma_i$. In reciprocal coordinates $k_1,k_2$ of period $2\pi$, define a Haldane block [4] with chirality $q=\pm1$,
+\begin{align}
+ f&=1+e^{ik_1}+e^{ik_2},\qquad g=\sin k_1-\sin k_2+\sin(k_2-k_1),\nonumber\\
+ h_q(\kk;m)&=\begin{pmatrix}m-2qt_2g&t_1 f\\t_1 f^*&-m+2qt_2g\end{pmatrix},\qquad
+ h_-(\kk;m)=h_+^*(-\kk;m).
+\end{align}
+Write $h_\pm=h_\pm(\kk;M)$ and $h_T=M_T\sigma_z$. Pairing each block with its conjugate under both matchings fixes a convenient twelve-band Hamiltonian at half filling,
+\begin{equation}
+ H_\delta(\kk)=\diag(h_+,h_+,h_-,h_T,h_T,h_-)+\delta J_1J_2\otimes\sigma_z .
+ \label{eq:full}
+\end{equation}
+The first term is identical on both forward channels, as required by the exchange. The second is a symmetry-allowed staggered orbital potential of opposite sign in the two $U$ sectors. Thus $\T_i H_\delta(\kk)\T_i^{-1}=H_\delta(-\kk)$, and the active blocks in sector $s$ have $m_s=M+s\delta$. The spectators have mass $M_T-\delta$ and stay gapped in the plotted range.
+
+\hs{Dirac masses and the sector indices}
+Take $t_1>0$ and $t_2>0$. The zeros of $f$ are $K=(2\pi/3,4\pi/3)$ and $K'=(4\pi/3,2\pi/3)$. For $h_+$ the two kinetic Jacobians have opposite signs $(-,+)$ since $d_y=-t_1\Im f$. With Berry connection $i\langle u|\partial u\rangle$, the occupied band at a cone contributes half the sign of the Jacobian times the mass sign. For $M_H=3\sqrt3\,t_2$ this gives
+\begin{equation}
+ c_s=\tfrac12[\sgn(m_s+M_H)-\sgn(m_s-M_H)],\quad
+ \nu_s=c_s\bmod 2,\qquad M+s\delta=\pm M_H\ \text{at a transition}.
+ \label{eq:phase}
+\end{equation}
+Here $c_s$ counts the $h_+$ block alone. Its partner has Chern number $-c_s$. Each sector has zero charge Chern number, including when $\nu_s=1$.
+\panel{phase}{.96}{2}{Clean model with $t_2/t_1=0.2$, $M_T/t_1=4$ and $M_H/t_1=1.03923048$. The dotted cut at $\delta/t_1=0.55$ crosses the two transitions at $M/t_1=0.48923048$ and $1.58923048$. The right panel shows the sector gaps on a $150^2$ momentum grid containing both valleys.}
+A lattice-link calculation [5] on $48^2$ momenta reproduces both parities at all $41^2$ sampled $(M,\delta)$ points in the map. With forward links $\langle u_{\kk}|u_{\kk+\hat \jmath}\rangle$ normalized to unit modulus, the sign convention in Eq.~(\ref{eq:phase}) uses minus the oriented plaquette phase. Neither parity is assigned on a gap closing. The straight boundaries depend on the block form of Eq.~(\ref{eq:full}).
+
+\sheet{4}{Where the boundary states live}
+Keep $k_1=k$ periodic and open the second direction at rows $1$ and $N$. Count pairs on one edge. At $n=N$, $h_+$ carries the forward branch and $h_-$ the backward branch. The other edge reverses both velocities. The letters in Fig.~2 refer to the following points.
+{\small
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Point & $(M,\delta)/t_1$ & $(m_+,m_-)/t_1$ & $(\nu_+,\nu_-)$ & Pairs per edge & $\nu_{\rm AII}$\\
+\midrule
+A&$(1.60,0.25)$&$(1.85,1.35)$&$(0,0)$&0&0\\
+B&$(0.90,-0.55)$&$(0.35,1.45)$&$(1,0)$&1&1\\
+C&$(0.90,0.55)$&$(1.45,0.35)$&$(0,1)$&1&1\\
+D&$(0.20,0.40)$&$(0.60,-0.20)$&$(1,1)$&2&0\\
+\bottomrule
+\end{tabular*}
+\end{center}}
+
+\panel{edge}{.87}{3}{A--D. Zigzag strip with $N=48$ at 601 momenta (gray). Colored curves are the normalizable semi-infinite modes. E. Probability summed over orbitals and internal states at the Fermi crossings of D. Both partners in a sector have the same profile. F. Weights on the physical colors and signs of the group velocities at edge $N$. The $z_\pm$ states differ in flavor coherence.}
+Edge fragments at A never cross zero. B and C have identical active spectra but opposite $U$ labels. At D the outermost row carries $72.21\%$ of a $U=+1$ mode and $95.75\%$ of a $U=-1$ mode. Over $99.99\%$ of each mode lies in the outer four rows. A projected position operator separates opposite edges at a degeneracy. The recursion on page~\pageref{pg:checks} gives the same profiles.
+
+\sheet{5}{What full SU(3) means in this construction}
+Three dipoles and five quadrupoles span the traceless Hermitian color operators. Exact global $SU(3)$ invariance on a fundamental color factor would give $H=\id_3\otimes h$ by Schur's lemma, so a symmetry-invariant filling would have zero response to every traceless color probe.
+
+\hs{Color participation and the three links}
+The flow at D has no null color direction, even though the clean Hamiltonian conserves $P_{r_+},P_{r_-},P_z$ on color. To read the links in physical operators, let $W_a\ket j=\ket{j_a}$ and suppress the orbital factor. Compression gives
+\begin{equation}
+ W_a^\dagger J_1W_a=iF_y,\qquad W_a^\dagger J_2W_a=-iF_x,\qquad
+ W_a^\dagger U W_a=2Q_{xy}.
+\end{equation}
+The first two skew matrices generate spin rotations. Their commutators with $iQ_{xy}$ span the irreducible rank-two quintet and complete $\su(3)$. Compression discards the other flavor and is not a group homomorphism. The full symmetry operators still commute.
+
+\hs{Can the Hamiltonian contain all eight directions?}
+Yes. For a cell matrix $B$, let $\alpha,\beta$ combine flavor and orbital indices. Define
+$C_{\alpha\beta,j}=\tr_{\rm color}(\lambda_j B_{\alpha\beta})/2$, where $\tr(\lambda_i\lambda_j)=2\delta_{ij}$ for the eight Gell-Mann matrices. Rank eight means the eight coefficient matrices on the other factors are linearly independent. The on-site part of Eq.~(\ref{eq:full}) has rank two at A--D. Adding the same on-site perturbation $V$ from page~\pageref{pg:checks} gives rank eight at all four points, with both reversals exact. The smallest singular value at D is $0.02430\,t_1$. The rank depends on the physical factorization. It can change without a transition.
+
+\panel{wilson}{.91}{4}{Occupied Wilson phases of $H_\delta+V$ along $k_1$ at fixed $k_2$. The two sectors have two and four occupied bands, respectively. Crossings of the horizontal line at $0.22$ turns give the parities at A--D.}
+For each sector multiply the unitary polar factors of adjacent occupied-frame overlaps around the closed loop [6]. Count phase crossings modulo two for $0\le k_2\le\pi$. All four pairs of indices agree on 60, 120 and 240 links and for reference phases $0.22$, $0.31$ and $-0.29$ turns. The gap bound on page~\pageref{pg:checks} connects each mixed point to its clean representative.
+
+\sheet{6}{Testing the protection at an open edge}
+\hs{A symmetry test on the strip}
+With the perturbation $V$ from page~\pageref{pg:checks}, D retains two pairs at edge $N$. The $U=+1$ crossings move to $k_1/\pi=0.848145,\ 1.151855$ and the $U=-1$ crossings to $0.931454,\ 1.068546$. Opposite velocities can cross without hybridizing when the $U$ labels differ.
+
+To isolate the mass mechanism, set $M=\delta=0$ and $V=0$. Both pairs now meet at $k_1=\pi$. On the outer four rows of both edges apply
+\[
+ G=g_e\begin{pmatrix}0&i\mu_y\\-i\mu_y&0\end{pmatrix}\otimes\id_{\rm orb}
+\]
+on the active space and zero on spectators. This edge term preserves $\T_1$ and breaks $\T_2$ and $U$.
+\panel{mixed_edge}{.91}{5}{A. Localized states on edge $N$ of the mixed model at D. B. Clean crossing and gapped edge spectrum at the coincident crossing, with $g=g_e/t_1$. The strip has 36 rows. The separation at $\pi$ is $0.245600\,t_1$ for $g=0.16$ and changes by less than $10^{-9}t_1$ between widths 24 and 48.}
+
+\hs{Both lattice directions open}
+At D with $V$, cut all bonds leaving a $24\times24$ cell sample. For the Kramers doublet nearest zero in each sector plot $\rho_s(\bm n)=\tfrac12\sum_{a=1}^2\sum_{\ell=1}^{12}|\psi_{sa}(\bm n,\ell)|^2$. The density is independent of the doublet basis.
+\panel{flake}{.81}{6}{Cell probability along oblique primitive axes, clipped below $10^{-8}$. The outer two layers contain $98.79\%$ ($U=+1$) and $99.31\%$ ($U=-1$) of the weight, counting corners once.}
+
+\sheet{7}{What protects the tensor response?}
+The parity pair fixes which edge channels must remain. A laboratory detector measures particular spin operators. The distinction matters even when two Hamiltonians have identical spectra.
+
+\hs{A sufficient condition for a pure rank-two response}
+Keep the spin operators fixed in the laboratory basis. In addition to $\T_1$ and $U$ impose
+\begin{equation}
+ D_Q=\id-2P_z,\qquad [H,D_Q]=0,\qquad
+ Q_{zz}=\tfrac12D_Q-\tfrac16\id .
+ \label{eq:lock}
+\end{equation}
+Here and below color operators include identities on flavor and orbitals. For $D'=\T_1D_Q\T_1^{-1}$, both $D_Q$ and $D'$ commute with $H$. They have opposite signs on every active state and the same sign on both spectators. This gives
+\[
+ P_{\rm act}=\tfrac12(\id-D_QD'),\qquad
+ P_{\rm act}Q_{xy}P_{\rm act}=\tfrac14P_{\rm act}U(\id+D_Q).
+\]
+Within the active space the simultaneous eigenlines of $D_Q$ and $U$ are precisely Eq.~(\ref{eq:sectors}). With inert spectators the two forward blocks have integer Chern numbers $c_s$ and the other two have $-c_s$. The block-conserving classification on this active space retains two integers. Forgetting this conservation reduces each integer modulo two.
+
+For an internal probe $O$, define $v_j=\partial_{k_j}H$ and $J^O_1=\{O,v_1\}/2$. The dimensionless conventional Hall coefficient at zero temperature is
+\begin{equation}
+ C_O=\frac{1}{2\pi}\int_{\rm BZ}d^2k\,(-2)\Im
+ \sum_{n\ {\rm occ},\,m\ {\rm empty}}
+ \frac{\langle n|J^O_1|m\rangle\langle m|v_2|n\rangle}{(E_m-E_n)^2}.
+ \label{eq:kubo}
+\end{equation}
+Because the velocities are block diagonal, only diagonal matrix elements of $O$ enter in the locked representative. After tracing over flavor,
+\[
+ \CC=\sum_{s=\pm1} c_s\left(P_{(x-sy)/\sqrt2}-P_z\right),\qquad
+ C_O=\tr_{\rm color}(O\CC).
+\]
+Each term has zero trace and vanishing dipoles. Since $Q_{xy}=-(\ket x\bra y+\ket y\bra x)/2$,
+\begin{equation}
+ C_{1}=C_{F_i}=0,\qquad C_{Q_{zz}}=c_++c_-,\qquad
+ C_{Q_{xy}}=\tfrac12(c_+-c_-).
+\end{equation}
+Thus $(C_{Q_{zz}},C_{Q_{xy}})$ equals $(0,0)$, $(1,1/2)$, $(1,-1/2)$ and $(2,0)$ at A through D. The two single-pair phases have identical populations. Their opposite $xy$ coherence distinguishes them. A $60^2$ full-band calculation of Eq.~(\ref{eq:kubo}) agrees within $8\times10^{-9}$. Dispersive spectators can affect nonconserved probes even when their stable index vanishes.
+
+\hs{A continuous counterexample at fixed topology}
+On the active states take $R_\theta=\exp(-i\theta\tau_x/2)$ and extend by the identity on spectators. Both reversals send $\tau_x$ to $-\tau_x$ and conjugate $i$, so they preserve $R_\theta$. At D, $R_\theta H_\delta R_\theta^\dagger$ retains every energy, $U$ and both parities. The flow transforms as
+\[
+ R_\theta\tau_z R_\theta^\dagger=\cos\theta\,\tau_z-\sin\theta\,\tau_y
+ \quad\Longrightarrow\quad
+ C_{Q_{zz}}=2\cos\theta,\quad C_{F_y}=2\sin\theta .
+\]
+Only the $x_a,z_a$ cross term survives the flavor trace of $-\tau_y$. This yields complete conversion at $\theta=\pi/2$. In the separate rank-eight example $H_\delta+V$ at D, direct integration gives $C_{Q_{zz}}=2.00048$ and $C_{F_y}=-0.01221$. The symmetries in Eq.~(\ref{eq:class}) alone therefore do not quantize a pure tensor signal. Exact $D_Q$ conservation itself excludes the $xz$ and $yz$ mixing needed for rank eight.
+
+\hs{Scope of the construction}
+The locked example realizes a pure tensor Hall coefficient with three-color flow. The mixed example realizes eight independent color coefficients in the same topological phase. A symmetry that enforces a pure quantized tensor response with all eight directions active would require a separate argument.
+
+\sheet{8}{Derivations and numerical checks}\label{pg:checks}
+\hs{Exact zigzag solution}
+Let $k=k_1$, $p=k_2-k/2$, $c=\cos(k/2)$, $b=4qt_2\sin(k/2)$, $d=m_s-2qt_2\sin k$ and $D=\sqrt{t_1^2+b^2}$. Remove the phase $e^{ik/2}$ from the off-diagonal hopping. A rotation of the orbital axes to $\sigma'_x=(t_1\sigma_x+b\sigma_z)/D$ and $\sigma'_z=(-b\sigma_x+t_1\sigma_z)/D$ gives
+\[
+ h_q=(a+D\cos p)\sigma'_x-t_1\sin p\,\sigma_y+\varepsilon\sigma'_z,\qquad
+ a=\frac{2t_1^2c+bd}{D},\quad \varepsilon=\frac{t_1(m_s-6qt_2\sin k)}{D}.
+\]
+For an edge at $n=1$, take $\sigma'_z=-1$, $E_1=-\varepsilon$, and write the scalar envelope in the shifted momentum gauge. Its boundary condition and recurrence are
+\[
+ \phi_0=0,\qquad (D+t_1)\phi_{n+1}+2a\phi_n+(D-t_1)\phi_{n-1}=0 .
+\]
+Both characteristic roots lie inside the unit circle iff $|a|<D$. For distinct roots $\phi_n\propto\lambda_+^n-\lambda_-^n$. At the other edge use the reflected profile and $E_N=\varepsilon$. At zero energy $a=2cD$, so $2\pi/3<k<4\pi/3$ and $k=\pi-\arcsin[m_s/(6qt_2)]$. A crossing therefore exists exactly when $|m_s|<M_H$, independently recovering the bulk criterion.
+
+\hs{A reproducible perturbation and a gap bound}
+Set $t_1=1$. Number the twelve basis states from one in the order on page~\pageref{pg:pair}, with $A,B$ fastest. Define the real-linear map $\mathcal P=(1+\mathrm{Ad}_U)(1+\mathrm{Ad}_{\T_1})$, where $\mathrm{Ad}_S X=SXS^{-1}$ includes complex conjugation for an antiunitary. For $\ell,j=1,\ldots,12$ use
+\[
+ R_{\ell j}=\exp\!\left[i(\sqrt 2\,\ell^2 j+\sqrt 3\,\ell j^2)\right],\qquad
+ W=\mathcal P(R+R^\dagger),\qquad V=0.12\,W/\|W\|_{\rm op}.
+\]
+The active-to-spectator block of $V$ has norm $0.08446$. On a $240^2$ mesh let $d_{\min}$ be the smallest clean $|E|$. Each derivative of $H_\delta$ has norm at most $\sqrt{1+16t_2^2}$. The nearest mesh point and Weyl's inequality bound the gap around zero throughout $H_\delta+\eta V$, $0\le\eta\le1$, by
+\[
+ \Delta\ \ge\ 2\big[d_{\min}-(2\pi/240)\sqrt{1+16t_2^2}-0.12\big].
+\]
+At A--D the bounds rounded down are $0.3144,0.5144,0.5144,0.5714$. These certify the four points only. Generic mixing can shift the transition lines of Fig.~2.
+
+\hs{An exact example with eight color directions}
+Let $E_{ij}$ be a matrix unit and $X_0=E_{1,1}+E_{1,8}+E_{8,1}+E_{2,10}+E_{10,2}$. For $B=\mathcal P X_0$ the 16 color blocks in the integer coordinates $(xy,xz,yx,yz,zx,zy,xx-zz,yy-zz)$ form a matrix $L$ with $\det(L^TL)=16$. The change to Gell-Mann coordinates has determinant of magnitude $(1/2)^3/(2\sqrt3)$. Hence $\det(C^\dagger C)=1/48$. The determinant polynomial is nonzero at this point, so rank eight is generic in the allowed space. No extra topological index follows.
+
+\hs{References}
+{\small\parskip=1.2pt
+[1] Y.-J. Wu, T. Li and J. Hou, \href{https://doi.org/10.1103/jjn3-jvvm}{Phys. Rev. B \textbf{112}, 205105 (2025)}. Original spin-tensor Hall insulator.\par
+[2] C. L. Kane and E. J. Mele, \href{https://doi.org/10.1103/PhysRevLett.95.146802}{Phys. Rev. Lett. \textbf{95}, 146802 (2005)}. Time-reversal parity.\par
+[3] K. Shiozaki and M. Sato, \href{https://doi.org/10.1103/PhysRevB.90.165114}{Phys. Rev. B \textbf{90}, 165114 (2014)}. Order-two symmetries.\par
+[4] F. D. M. Haldane, \href{https://doi.org/10.1103/PhysRevLett.61.2015}{Phys. Rev. Lett. \textbf{61}, 2015 (1988)}. Honeycomb Chern insulator.\par
+[5] T. Fukui, Y. Hatsugai and H. Suzuki, \href{https://doi.org/10.1143/JPSJ.74.1674}{J. Phys. Soc. Jpn. \textbf{74}, 1674 (2005)}. Lattice Chern numbers.\par
+[6] R. Yu, X. L. Qi, A. Bernevig, Z. Fang and X. Dai, \href{https://doi.org/10.1103/PhysRevB.84.075119}{Phys. Rev. B \textbf{84}, 075119 (2011)}. Wilson loops.\par}
+\end{document}
