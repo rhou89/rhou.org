@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `5245742`
+- Current consolidated baseline: `3d7ed5b`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/50221607177`
+  `https://github.com/rhou89/rhou.org/actions/runs/50226593700`
 
 ## Ongoing task log
 
@@ -65,7 +65,8 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-12-17 | Added Research Notes navigation, a revision timeline, topic filters and an HTML reader for SU3_QSTH. Prepared an offline preview.                                           | Formatting, Astro check and 15-page build with local KaTeX and font-fetch warnings. WebKit with cached fonts passed 32 views, filter tests and link checks. Verified all 301 math spans, six figures and six DOIs.                    | Deployed in `5245742`. Pages run `50221607177`.             |
 | 2026-12-17 | Simplified SU3_QSTH topics to Quantum Physics and Topological Insulator, documented topic reuse and refreshed the preview.                                                  | Formatting, Astro check and 15-page build with font warnings. Verified both topic links, direct filters and eight desktop/mobile WebKit views in both themes with cached fonts.                                                       | Deployed in `5245742`. Pages run `50221607177`.             |
 | 2026-12-17 | Published Research Notes and SU3_QSTH with the shorter introduction from an isolated checkout of main.                                                                      | Formatting, Astro check, 15-page build, 32 WebKit views and both Pages jobs passed. Verified the introduction, both filters, contents links, rendered math, six images and metadata live.                                             | Deployed in `5245742`. Pages run `50221607177`.             |
-| 2026-12-17 | Shortened the desktop and mobile navigation label to Notes. Preserved the Research notes heading and URL.                                                                   | Formatting, Astro check and 15-page build passed with font warnings. Checked both links, metadata and 32 WebKit views with cached fonts. No horizontal overflow.                                                                      | local only                                                  |
+| 2026-12-17 | Shortened the desktop and mobile navigation label to Notes. Preserved the Research notes heading and URL.                                                                   | Formatting, Astro check, 15-page build and 32 WebKit views passed. Verified both Pages jobs, live Home and Notes links, canonical URLs and navigation from Home.                                                                      | Deployed in `3d7ed5b`. Pages run `50226593700`.             |
+| 2026-12-18 | Added Primary’s interview on quantum representation learning to News and the homepage with links to the article and preprint.                                               | Formatting, Astro check and 15-page build passed with font warnings. WebKit with cached fonts verified links, metadata, dates, filters and zero overflow on desktop and mobile in both themes.                                        | local only                                                  |
 
 ## Milestones
 
@@ -100,6 +101,23 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | `5245742` | Launched Research Notes with topic filters and the SU3_QSTH HTML reader.                                               |
 
 ## Current test baseline
+
+The `3d7ed5b` navigation release was verified on 2026-12-17.
+
+- The desktop and mobile menus show Notes. The index retains the Research
+  notes heading and its canonical URL. Both live menus linked to `/notes` on
+  Home and Notes. Following the link from Home opened the expected index.
+- Local formatting, Astro checks and build passed with font-fetch warnings.
+  WebKit with cached fonts passed all 32 desktop and mobile views across eight
+  public routes in both themes, with zero horizontal overflow.
+- Pages run `50226593700` completed build and deploy. CI checked 33 files
+  with zero diagnostics and built 15 pages with eight site fonts.
+- The local checkout predates several releases. A separate checkout of
+  `5245742` kept the release scoped. The agent shell could not resolve
+  GitHub, so the push command was shared with Ryan. The remote main branch
+  was verified at `3d7ed5b`.
+
+### Research Notes launch
 
 The `5245742` Research Notes release was verified on 2026-12-17.
 

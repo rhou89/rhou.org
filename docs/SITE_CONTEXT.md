@@ -1,6 +1,6 @@
 # rhou.org site context
 
-Last consolidated: 2026-12-17
+Last consolidated: 2026-12-18
 
 ## Purpose and positioning
 
@@ -179,11 +179,16 @@ Suggestion, and PRL 2018 Editors’ Suggestion. The KDD short topic is
 original News anchor. On News, selecting a highlight clears an active category
 filter so the destination remains visible.
 
-The record currently contains seventeen updates from 2018–2026: three talks,
-seven recognitions, five media-coverage entries, and two experimental
+The record currently contains eighteen updates from 2018–2026, including three
+talks, seven recognitions, six media-coverage entries, and two experimental
 realizations of previously proposed momentum-space Josephson dynamics. The
 WashU Physics Theory Seminar shown as `29 February` in the source screenshot is
 recorded as February 29, 2024; 2023 was not a leap year.
+
+The December 18, 2026 Media update links to Primary’s interview with Ryan
+about quantum representation learning and the preprint by Junpeng Hou and
+Changbin Lu (`arXiv:2609.01797`). Its anchor is
+`/news/#primary-quantum-representation-learning`.
 
 The December 14, 2026 Media update links to the Weight Coding preprint
 (`arXiv:2611.29613`), Pinterest Engineering’s repost, the Data Science in the
