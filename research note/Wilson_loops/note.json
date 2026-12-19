@@ -1,0 +1,32 @@
+{
+  "slug": "biorthogonal-wilson-loops",
+  "source": "Wilson_loops.tex",
+  "title": "Fixing the biorthogonal Wilson loop",
+  "date": "2026-12-19",
+  "topics": ["Quantum Physics", "Topological Insulator"],
+  "summary": "A constant Hamiltonian can appear to switch Kramers partners. Two changes to the calculation remove this false signal and let the loop pass directly through exceptional points.",
+  "firstSection": "A false winding",
+  "preview": "false_sign",
+  "figures": {
+    "false_sign": {
+      "src": "./calc/false_sign.png",
+      "alt": "In a flat system the bare Wilson phases move to opposite pi endpoints and the half trace goes to minus one. After correction both phases stay at zero."
+    },
+    "jordan": {
+      "src": "./calc/jordan.png",
+      "alt": "Each energy has a Jordan block at every momentum. The Chern number changes from zero to two, minus two and zero across the three critical masses."
+    },
+    "hou": {
+      "src": "./calc/hou.png",
+      "alt": "Four reduced Wilson traces give even, odd, odd and even parity in the non-Hermitian Kane-Mele model."
+    },
+    "xu": {
+      "src": "./calc/xu.png",
+      "alt": "Twelve marked mesh vertices lie on the exceptional loop in the folded zone. The flux density varies smoothly across the loop."
+    },
+    "checks": {
+      "src": "./calc/checks.png",
+      "alt": "The eigenframe condition number grows to nearly one million while the projector norm stays below two. The two determinant phases wind once and twice."
+    }
+  }
+}

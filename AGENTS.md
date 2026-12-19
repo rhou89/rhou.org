@@ -152,6 +152,10 @@ For hidden-scope changes, verify that public pages contain no `/work` or
   files to `main`, push `origin main`, then monitor the `Deploy to GitHub Pages`
   Actions run through completion. Do not create a PR unless the user requests
   one.
+- For each research note, stage only its `note.json`, the TeX source used
+  by the reader, and the web images it references. Keep data, scripts, fonts,
+  print files, editable originals, archives, and previews local. Review staged
+  paths and file sizes before every push. Never stage an entire source bundle.
 - Report the commit hash, validation performed, and Actions run URL.
 - A successful local build is not a successful release; confirm both the build
   and deploy jobs.

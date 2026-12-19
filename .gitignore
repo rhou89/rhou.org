@@ -17,6 +17,14 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Keep research bundles local. Only the site inputs are eligible for staging.
+/research note/*/*
+!/research note/*/note.json
+!/research note/*/*.tex
+!/research note/*/calc/
+/research note/*/calc/*
+!/research note/*/calc/*.png
+
 # macOS-specific files
 .DS_Store
 

@@ -1,6 +1,6 @@
 # rhou.org site context
 
-Last consolidated: 2026-12-18
+Last consolidated: 2026-12-19
 
 ## Purpose and positioning
 
@@ -133,13 +133,21 @@ Keep the topic list short. Reuse broad fields and recurring research areas
 across notes. SU3_QSTH uses `Quantum Physics` and `Topological Insulator`.
 Leave individual methods and model names in the summary or text.
 
-The first entry is `/notes/su3-qsth/`, dated December 17, 2026. It uses the
-author's TeX and six original PNG figures. Each `research note/*/note.json`
-opts one manuscript into the site and supplies the stable slug, dates,
-topics, title, lead, first section heading and image metadata. TeX source and
-print assets remain outside the public build. See the README for revisions.
+Both notes use the same broad topics and reader template.
 
-`src/utils/noteTex.ts` handles the first manuscript's template. The
+- `/notes/biorthogonal-wilson-loops/` (December 19, 2026) uses the eight
+  sections, five figures and three tables in `research note/Wilson_loops/`.
+- `/notes/su3-qsth/` (December 17, 2026) uses the author's TeX and six
+  figures in `research note/SU3_QSTH/`.
+
+Each `research note/*/note.json` supplies the slug, dates, topics, title,
+lead, first section heading and image metadata. Commit only this manifest,
+its TeX source and the web images it references. Keep all other materials
+local. TeX is rendered at build time and stays outside the public output.
+See the README for revisions.
+
+`src/utils/noteTex.ts` links `Fig.~1` to a figure in the current note.
+Use an ordinary space in `Fig. 1 of Ref.~[1]` for an external figure. The
 reader uses KaTeX at build time to serve HTML with MathML, numbered
 equations, linked cross-references, full-resolution figures and a table.
 Contents stay alongside the text on desktop and fold into a menu on mobile.

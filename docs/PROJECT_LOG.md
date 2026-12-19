@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `aa5ccfb`
+- Current consolidated baseline: `3e08fd7`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/50354841816`
+  `https://github.com/rhou89/rhou.org/actions/runs/50356170683`
 
 ## Ongoing task log
 
@@ -67,7 +67,8 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-12-17 | Published Research Notes and SU3_QSTH with the shorter introduction from an isolated checkout of main.                                                                      | Formatting, Astro check, 15-page build, 32 WebKit views and both Pages jobs passed. Verified the introduction, both filters, contents links, rendered math, six images and metadata live.                                             | Deployed in `5245742`. Pages run `50221607177`.             |
 | 2026-12-17 | Shortened the desktop and mobile navigation label to Notes. Preserved the Research notes heading and URL.                                                                   | Formatting, Astro check, 15-page build and 32 WebKit views passed. Verified both Pages jobs, live Home and Notes links, canonical URLs and navigation from Home.                                                                      | Deployed in `3d7ed5b`. Pages run `50226593700`.             |
 | 2026-12-18 | Added Primary’s interview on quantum representation learning to News and the homepage with links to the article and preprint.                                               | Formatting, Astro check and 15-page build passed with font warnings. WebKit with cached fonts verified links, metadata, dates, filters and zero overflow on desktop and mobile in both themes.                                        | Deployed in `aa5ccfb`. Pages run `50354841816`.             |
-| 2026-12-18 | Reworded the interview to lead with the Primary team. Documented the preference for leading with the outlet, host or institution in News.                                   | Formatting, Astro check and 15-page build passed. Verified the revised text, links, filters, metadata and zero overflow in eight WebKit views on Home and News.                                                                       | local only                                                  |
+| 2026-12-18 | Reworded the interview to lead with the Primary team. Documented the preference for leading with the outlet, host or institution in News.                                   | Formatting, Astro check and 15-page build passed. Verified the revised text, links, filters, metadata and zero overflow in eight WebKit views on Home and News.                                                                       | Deployed in `3e08fd7`. Pages run `50356170683`.             |
+| 2026-12-19 | Added the Wilson loop note to Notes, fixed two external figure references and limited research note commits to web inputs.                                                  | Formatting, Astro check, 16-page build with font warnings, 22 WebKit views with cached fonts. Verified 343 math spans, 5 figures, 84 table cells, 7 DOIs, metadata, filters, anchors, sitemap and no overflow.                        | local only                                                  |
 
 ## Milestones
 
@@ -102,6 +103,11 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | `5245742` | Launched Research Notes with topic filters and the SU3_QSTH HTML reader.                                               |
 
 ## Current test baseline
+
+The Primary interview update in `3e08fd7` passed both Pages jobs on
+December 18, 2026 (run `50356170683`).
+
+### Navigation label
 
 The `3d7ed5b` navigation release was verified on 2026-12-17.
 
