@@ -125,8 +125,9 @@ remains the paper record. Work and Writing remain hidden.
 
 The index opens with “I share new results here and update each note as the
 work develops.” It uses PageIntro, a topic filter and yearly groups with dated rows.
-The newest revision appears first, with the original post date preserved
-in the reader. Topic filters use a shareable `?topic=` value. With scripts
+The newest revision appears first. The reader shows the original date and
+the latest update. A same-day revision shows one date marked `Updated`.
+Topic filters use a shareable `?topic=` value. With scripts
 disabled, all notes, the contents list and the full text remain readable.
 
 Keep the topic list short. Reuse broad fields and recurring research areas
@@ -135,8 +136,9 @@ Leave individual methods and model names in the summary or text.
 
 Both notes use the same broad topics and reader template.
 
-- `/notes/biorthogonal-wilson-loops/` (December 19, 2026) uses the eight
-  sections, five figures and three tables in `research note/Wilson_loops/`.
+- `/notes/biorthogonal-wilson-loops/` (revised December 19, 2026) opens
+  with the Rui square lattice. Version 2 uses ten sections, seven figures
+  and three tables in `research note/Wilson_loops/`.
 - `/notes/su3-qsth/` (December 17, 2026) uses the author's TeX and six
   figures in `research note/SU3_QSTH/`.
 
@@ -149,7 +151,7 @@ See the README for revisions.
 `src/utils/noteTex.ts` links `Fig.~1` to a figure in the current note.
 Use an ordinary space in `Fig. 1 of Ref.~[1]` for an external figure. The
 reader uses KaTeX at build time to serve HTML with MathML, numbered
-equations, linked cross-references, full-resolution figures and a table.
+equations, linked cross-references, full-resolution figures and tables.
 Contents stay alongside the text on desktop and fold into a menu on mobile.
 Check each new manuscript against the source, including mathematical
 line breaks, figure labels, DOI links and fragment targets in both themes.

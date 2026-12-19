@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `3e08fd7`
+- Current consolidated baseline: `2e5f675`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/50356170683`
+  `https://github.com/rhou89/rhou.org/actions/runs/50535277574`
 
 ## Ongoing task log
 
@@ -68,7 +68,8 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-12-17 | Shortened the desktop and mobile navigation label to Notes. Preserved the Research notes heading and URL.                                                                   | Formatting, Astro check, 15-page build and 32 WebKit views passed. Verified both Pages jobs, live Home and Notes links, canonical URLs and navigation from Home.                                                                      | Deployed in `3d7ed5b`. Pages run `50226593700`.             |
 | 2026-12-18 | Added Primary’s interview on quantum representation learning to News and the homepage with links to the article and preprint.                                               | Formatting, Astro check and 15-page build passed with font warnings. WebKit with cached fonts verified links, metadata, dates, filters and zero overflow on desktop and mobile in both themes.                                        | Deployed in `aa5ccfb`. Pages run `50354841816`.             |
 | 2026-12-18 | Reworded the interview to lead with the Primary team. Documented the preference for leading with the outlet, host or institution in News.                                   | Formatting, Astro check and 15-page build passed. Verified the revised text, links, filters, metadata and zero overflow in eight WebKit views on Home and News.                                                                       | Deployed in `3e08fd7`. Pages run `50356170683`.             |
-| 2026-12-19 | Added the Wilson loop note to Notes, fixed two external figure references and limited research note commits to web inputs.                                                  | Formatting, Astro check, 16-page build with font warnings, 22 WebKit views with cached fonts. Verified 343 math spans, 5 figures, 84 table cells, 7 DOIs, metadata, filters, anchors, sitemap and no overflow.                        | local only                                                  |
+| 2026-12-19 | Added the Wilson loop note to Notes, fixed two external figure references and limited research note commits to web inputs.                                                  | Formatting, Astro check, 16-page build with font warnings, 22 WebKit views with cached fonts. Verified 343 math spans, 5 figures, 84 table cells, 7 DOIs, metadata, filters, anchors, sitemap and no overflow.                        | Deployed in `2e5f675`. Pages run `50535277574`.             |
+| 2026-12-19 | Updated the Wilson loop note to v2, restored the Hermitian term in section 2 and removed duplicate same-day dates.                                                          | Formatting, Astro check, 16-page build with font warnings, 28 WebKit views with cached fonts, 421 math expressions, 7 figures, 3 tables, 9 DOIs and 202 derivative checks.                                                            | local only                                                  |
 
 ## Milestones
 
@@ -101,8 +102,24 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | `673c956` | Published Weight Coding media coverage on Home and News.                                                               |
 | `5e21735` | Featured Weight Coding after the KDD paper on Home and Publications.                                                   |
 | `5245742` | Launched Research Notes with topic filters and the SU3_QSTH HTML reader.                                               |
+| `2e5f675` | Published the biorthogonal Wilson loop note and restricted research note staging to web inputs.                        |
 
 ## Current test baseline
+
+The Wilson loop note in `2e5f675` was verified on December 19, 2026.
+
+- Pages run `50535277574` completed both build and deploy. CI reported
+  zero Astro diagnostics across 33 files and built 16 pages with eight site fonts.
+- The live Notes index showed the new entry first. Following its link opened
+  the reader. Verified both canonical URLs and robots tags, contents links,
+  343 math expressions, 13 numbered equations, five full-size images,
+  three tables and seven DOI links.
+- The local project checkout still predates several releases. The release
+  used an isolated checkout matching remote `3e08fd7`. The agent shell
+  could not resolve GitHub. The prepared commit subsequently reached
+  `main` and its remote tree matched the validated build inputs.
+
+### Primary interview
 
 The Primary interview update in `3e08fd7` passed both Pages jobs on
 December 18, 2026 (run `50356170683`).

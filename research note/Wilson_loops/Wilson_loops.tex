@@ -51,154 +51,150 @@
 \raggedbottom
 \begin{document}
 \color{ink}
-\pdfbookmark[1]{A false winding}{pg1}
+\pdfbookmark[1]{The missing partner switch}{pg1}
 {\sffamily\bfseries\fontsize{21}{24}\selectfont Fixing the biorthogonal Wilson loop\par}
 \vspace{3pt}
-{\large A constant Hamiltonian can appear to switch Kramers partners. Two changes to the calculation remove this false signal and let the loop pass directly through exceptional points.\par}
+{\large A quantum spin Hall insulator can have a completely flat Wilson spectrum if we average left and right overlaps in the wrong basis. A single change of frame restores the missing partner switch.\par}
 
-\hs{Can a change of basis make a topological insulator?}
-Consider a flat, time-reversal invariant system on a torus with coordinates $u,v$ of period $2\pi$. Let $I$ denote the two-dimensional identity, $\tau_i$ the Pauli matrices and $K$ complex conjugation. Take $a=0.3$ and
-\[
- H=\begin{pmatrix}-I&2aI\\0&I\end{pmatrix},\qquad
- \Theta=(I\otimes J)K,\qquad J=-i\tau_y .
-\]
-The occupied pair at $-1$ has constant right and left frames $R_0=(I,0)^T$ and $L_0=(I,-aI)^T$ with $L_0^\dagger R_0=I$. Every loop is trivial in these frames. Now rotate the two states once along $u$ and rescale them reciprocally by an amount that depends on $v$,
-\[
- U=e^{uJ},\qquad D=e^{h\tau_z/2},\qquad h=\tfrac12(1-\cos v)\operatorname{arcosh}(3/2).
-\]
-Both $R=R_0UD$ and $L=L_0UD^{-1}$ are smooth periodic eigenframes. They still obey $L^\dagger R=I$ and $RL^\dagger=R_0L_0^\dagger$. Consider the symmetrized overlap of Ref.~[1], the discrete counterpart of the connection in Ref.~[3]. On a step $i\to j$ it reads
+\hs{Where did the topology go?}
+Take the square lattice of Rui, Zhao and Schnyder [1] at the parameters of their Fig. 1(a,b). Diagonalizing the original $\tau_1$ and grouping its two sectors gives
 \begin{equation}
- F^{\rm bare}_{ji}=\tfrac12(L_j^\dagger R_i+R_j^\dagger L_i).
+ H=\begin{pmatrix}h&i\gamma I\\i\gamma I&-h\end{pmatrix},\qquad
+ h=\boldsymbol d\cdot\boldsymbol\sigma,\quad \gamma=0.3,
+ \label{eq:model}
+\end{equation}
+\[
+ \boldsymbol d=(\sin u,\sin v,1.5-\cos u-\cos v),\qquad
+ D=|\boldsymbol d|,\quad E=\sqrt{D^2-\gamma^2}.
+\]
+Here $u,v$ are momenta of period $2\pi$, $\tau_i$ label blocks, $\sigma_i$ act within each block and $K$ denotes complex conjugation. Time reversal $\Theta=(-i\tau_y\otimes\sigma_x)K$ squares to $-I$. The two levels $\pm E$ are doublets. Since $\min E=0.4$ and $H^2=E^2 I_4$, there are no bulk exceptional points.
+
+We know the answer in advance. Lowering $\gamma$ to zero preserves time reversal and widens the gap. The four Dirac masses of $h$ have signs $(-,+,+,+)$. The blocks carry opposite unit Chern numbers, so the occupied pair has $\mathbb Z_2$ index $\nu=1$.
+
+\hs{A direct solution that gives zero}
+Fix the upper block of the occupied right eigenvectors to the identity and solve for the lower block. Read the left dual from $P=(I_4-H/E)/2$. This gives smooth periodic frames
+\begin{equation}
+ R=\begin{pmatrix}I\\i(h+EI)/\gamma\end{pmatrix},\qquad
+ L^\dagger=\tfrac12\begin{pmatrix}I-h/E&-i\gamma I/E\end{pmatrix}.
+ \label{eq:graph}
+\end{equation}
+They obey $HR=-ER$, $L^\dagger H=-EL^\dagger$, $L^\dagger R=I$ and $RL^\dagger=P$. We now test the symmetrized link of Ref.~[2] in this frame. On a step $i\to j$ along $u$, the link and its continuum generator [3] are
+\begin{equation}
+ F^{\rm bare}_{ji}=\tfrac12(L_j^\dagger R_i+R_j^\dagger L_i),\qquad
+ \mathcal B_{\rm bare}=\tfrac12(A-A^\dagger),\quad A=L^\dagger dR .
  \label{eq:bare}
 \end{equation}
-The rotation generator becomes $(D^{-1}JD+DJD^{-1})/2=J\cosh h$. Multiplying the links once around $u$ gives, in the continuum,
-\begin{equation}
- W_{\rm bare}(v)=e^{-2\pi J\cosh h},\qquad W_{\rm bare}(0)=I,\qquad W_{\rm bare}(\pi)=-I .
- \label{eq:false}
-\end{equation}
-\panel{false_sign}{.93}{1}{The same flat Hamiltonian in two calculations. A. The bare eigenphases split and reunite at $\pi$. B. The determinant stays one, so the sign of the half trace would indicate odd parity. The corrected loop stays at $I$ in either frame.}
-
-\hs{Why refining the mesh is misleading}
-For $N>6$ steps the polar factors of the bare links give an angle $N\arctan[\cosh h\tan(2\pi/N)]$. At $v=\pi$ the largest entry of $W_{\rm bare}+I$ drops from $0.0662$ to $0.00105$ as $N$ grows from 48 to 384. The choice $\cosh h(\pi)=\tan(3\pi/N)/\tan(2\pi/N)$ even gives the false sign exactly at finite $N$.
-
-The new frame has nonunitary time-reversal sewing, invalidating the usual parity test. Xu et al. [2] identified the gauge problem in Eq.~(\ref{eq:bare}). Here it imitates a physical transition.
+But $A=(dh+dE\,I)/(2E)$ is Hermitian. Thus $\mathcal B_{\rm bare}=0$ everywhere. The continuum loop is $W_{\rm bare}(v)=I$ for every $v$. Both phases stay at zero, giving the appearance of a trivial insulator.
+\panel{rui}{.96}{1}{A. At $v=0$ the vector $(d_z,d_x)$ winds once around the origin. At $v=\pi$ it misses the origin. B. With 384 steps per loop the corrected phases meet at $\pi$ and then at zero. Both bare phases stay at zero.}
 
 \sheet{2}{Putting both overlaps in the same frame}\label{pg:link}
-\hs{Where the two terms disagree}
-Write $P=RL^\dagger$ for the spectral projector of an isolated group of $r$ bands. A change of coordinates $G_i\in GL(r,\mathbb C)$ sends $R_i$ to $R_iG_i$ and $L_i$ to $L_i(G_i^{-1})^\dagger$. Neither $P$ nor $L^\dagger R=I_r$ changes. The two terms of Eq.~(\ref{eq:bare}) transform differently,
+\hs{What biorthogonality leaves free}
+For any isolated cluster of $r$ bands, a change of coordinates $G_i\in GL(r,\mathbb C)$ sends $R_i$ to $R_iG_i$ and $L_i$ to $L_i(G_i^{-1})^\dagger$. This preserves $L_i^\dagger R_i=I_r$ and $P_i=R_iL_i^\dagger$. As Xu et al. [4] pointed out, the two terms of Eq.~(\ref{eq:bare}) transform differently,
 \[
  F^{LR}_{ji}=L_j^\dagger R_i\ \longmapsto\ G_j^{-1}F^{LR}_{ji}G_i,\qquad
  F^{RL}_{ji}=R_j^\dagger L_i\ \longmapsto\ G_j^\dagger F^{RL}_{ji}(G_i^\dagger)^{-1}.
 \]
-The first term alone transports right coordinates. The second transports their duals. The right Gram matrix $g_i=R_i^\dagger R_i$ converts between the two. Since $g_i\mapsto G_i^\dagger g_iG_i$, the sum
+The first term transports right coordinates. The second transports dual coordinates. For a fixed physical inner product, the right Gram matrix $g_i=R_i^\dagger R_i$ converts between them. Since $g_i\mapsto G_i^\dagger g_iG_i$, the combination
 \begin{equation}
  \mathcal F_{ji}=\tfrac12\big(F^{LR}_{ji}+g_j^{-1}F^{RL}_{ji}g_i\big)
  \quad\longmapsto\quad G_j^{-1}\mathcal F_{ji}G_i
  \label{eq:gram}
 \end{equation}
-has a single transformation law. This equality holds on every mesh. The physical inner product in the ambient orbital space is fixed throughout.
+transforms as a single link at any mesh spacing. The conversion takes place at both ends of the step.
 
-\hs{The short implementation}
-Choose any orthonormal basis $X$ of the right subspace. For example, take $X=Rg^{-1/2}$ and $Y=P^\dagger X=Lg^{1/2}$. Then $Y^\dagger X=I_r$ and
+\hs{A short algorithm}
+1. At each momentum choose an orthonormal basis $X$ of the right subspace and its dual $Y=P^\dagger X$. Given full frames, a thin QR decomposition $R=XT$ gives $Y=LT^\dagger$. This avoids forming and inverting the Gram matrix. At an exceptional point construct $P$ first, as on page~\pageref{pg:jordan}.
+
+2. Average the overlaps in these coordinates. For the particular choice $X=Rg^{-1/2}$ and $Y=Lg^{1/2}$ the equivalence is explicit,
 \begin{equation}
- F_{ji}=\tfrac12(Y_j^\dagger X_i+X_j^\dagger Y_i)=g_j^{1/2}\mathcal F_{ji}g_i^{-1/2}.
+ F_{ji}=\tfrac12(Y_j^\dagger X_i+X_j^\dagger Y_i)
+ =g_j^{1/2}\mathcal F_{ji}g_i^{-1/2}.
  \label{eq:link}
 \end{equation}
-This is the entire change to an existing overlap routine. A thin QR decomposition of $R$ works too. If $R=XT$, use $Y=LT^\dagger$. Orthonormalizing $L$ independently would lose the duality.
+3. For $F_{ji}=A\Sigma B^\dagger$ take $U_{ji}=AB^\dagger$. Take the polar factor here, in the orthonormal frame. If a link is singular, check the gap and refine the mesh. Apply any boundary identification to both target frames before forming $F_{ji}$.
 
-\hs{Four steps that also work at an exceptional point}
-1. Select the whole cluster. For a contour enclosing just that cluster, use the spectral projector [4]
-\begin{equation}
- P=\frac{1}{2\pi i}\oint (zI-H)^{-1}\,dz .
- \label{eq:riesz}
-\end{equation}
-For a real line gap at zero, select $\operatorname{Re}E<0$. Start at $Z=H$, iterate $Z\leftarrow(Z+Z^{-1})/2$ to the matrix sign and set $P=(I-Z)/2$. Check its rank, $P^2=P$ and $[H,P]=0$.
+4. Multiply in path order with the earliest step on the right. Include the closing edge. Changing $X_i$ to $X_iV_i$ applies the same unitary $V_i$ to $Y_i$. Each polar link becomes $V_j^\dagger U_{ji}V_i$, so the closed product changes only by unitary conjugation.
 
-2. Take the leading $r$ left singular vectors of $P$ as columns of $X$. Set $Y=P^\dagger X$. This uses the full generalized eigenspace even when ordinary eigenvectors are missing.
-
-3. Form Eq.~(\ref{eq:link}). For $F=A\Sigma B^\dagger$ use $U_{ji}=AB^\dagger$. Check the smallest singular value before taking the polar factor. Apply any orbital boundary identification to both $X$ and $Y$.
-
-4. Multiply in path order, earliest step on the right, including the closing step. Under $X_i\mapsto X_iV_i$, both frames acquire the same unitary $V_i$. Each link becomes $V_j^\dagger U_{ji}V_i$, so a closed product changes only by unitary conjugation.
-
-\hs{Back to the flat pair}
-For Fig.~1 the Gram matrix is simply $D^2$. Thus $X_i=R_0U_i$ and $Y_i=L_0U_i$, giving
+\hs{Recovering the missing switch}
+For Eq.~(\ref{eq:graph}) put $n=h/D$, $a=\sqrt{(D+\gamma)/(4D)}$ and $b=\sqrt{(D-\gamma)/(4D)}$. The inverse metric is $g^{-1}=(I-E n/D)/2$, giving
 \[
- F_{ji}=U_j^\dagger U_i,\qquad W=(U_0^\dagger U_{N-1})\cdots(U_1^\dagger U_0)=I .
+ X=\begin{pmatrix}aI-bn\\i(bI+an)\end{pmatrix},\qquad
+ Y=\frac D E\begin{pmatrix}bI-an\\i(aI+bn)\end{pmatrix},\qquad
+ Y^\dagger dX=\tfrac12 d\log(E/D)\,I+\frac{\gamma}{2E}\,dn+\tfrac12 n\,dn .
 \]
-All intermediate rotations cancel. On the four meshes in the first example the largest entrywise error is below $3\times10^{-14}$. When a full eigenbasis exists this check needs only QR and the dual update. At a defective point there are too few columns to start that QR, which is why the projector comes first.
+The anti-Hermitian part is $n\,dn/2$. For $n=\cos\phi\,\sigma_z+\sin\phi\,\sigma_x$ this is $i\sigma_y d\phi/2$. A planar loop of winding $w$ therefore gives $(-1)^w I$. The two circles in Fig.~1 give $W(0)=-I$ and $W(\pi)=+I$. The partner switch has returned.
 
-This also explains when the old recipe works. If both frames already share unitary patch changes and unitary time-reversal sewing, deform them to $Rg^{-s/2},Lg^{s/2}$ with $s$ from zero to one. The same sewing holds throughout. The parity argument below then applies to the original continuum average as well.
-
-\sheet{3}{Two indices from one loop}\label{pg:indices}
-\hs{An integer from oriented plaquettes}
-Let $U_u(k)$ and $U_v(k)$ transport forward from $k=(u,v)$ by one mesh step. Follow $+u,+v,-u,-v$ around each cell. With the principal argument in $(-\pi,\pi]$, the determinant phase and the lattice Chern number [5] are
-\begin{equation}
- \varphi_k=\arg\det\!\big[U_v(k)^\dagger U_u(k+\hat v)^\dagger U_v(k+\hat u)U_u(k)\big],\qquad
- C=\frac{1}{2\pi}\sum_k\varphi_k .
- \label{eq:chern}
-\end{equation}
-Multiplying determinants along a strip leaves only its boundary. Thus $C$ is minus the winding of $\det W(v)$ for a loop $W$ running along $+u$ as $v$ increases. This sign convention assigns the lower band of $\boldsymbol d\cdot\boldsymbol\sigma$ the degree of $\boldsymbol d/|\boldsymbol d|$.
-
-\hs{Why the bare average can still get this integer right}
-For a smooth biorthogonal frame let $A=L^\dagger dR$. The generator of the bare link is $(A-A^\dagger)/2$. Under a change of frame its trace transforms as
+\hs{A check with a constant projector}
+Take $R_0=(I,0)^T$, $L_0=(I,-0.3I)^T$ and $H=I_4-2R_0L_0^\dagger$ with $\Theta=(I\otimes J)K$, $J=-i\tau_y$. Rotate and rescale the occupied pair by setting $R=R_0UT$, $L=L_0UT^{-1}$ with
 \[
- i\,\operatorname{Im}\tr A\ \longmapsto\ i\,\operatorname{Im}\tr A+i\,d\arg\det G .
+ U=e^{uJ},\qquad T=e^{h\tau_z/2},\qquad h=\tfrac12(1-\cos v)\operatorname{arcosh}(3/2).
 \]
-This is the correct phase law for the determinant. It protects the continuum trace curvature in smooth patches with consistent transitions. The full matrix has no such law. In Fig.~1 the determinant is exactly one throughout the spurious switch.
+The bare generator along $u$ is $J\cosh h$. Its continuum endpoints are $+I$ and $-I$ even though the projector is constant. Here $g=T^2$, so the corrected frames are $X=R_0U$ and $Y=L_0U$. Each link is $U_j^\dagger U_i$ and every closed product is $I$ on any mesh.
 
+\sheet{3}{Reading the bulk indices}\label{pg:indices}
 \hs{One Kramers pair without sorting eigenphases}
-For rank two assume an antiunitary $\Theta$ with $\Theta^2=-I$ and $H(-k)=\Theta H(k)\Theta^{-1}$, preserving the selected cluster under momentum reversal. Use a symmetric longitudinal mesh based at $u=0$. Define $w(k)$ by $\Theta X(k)=X(-k)w(k)$. The dual $Y$ has the same unitary sewing matrix because $P$ transforms with $H$.
+Assume a rank-two cluster preserved by $\Theta H(k)\Theta^{-1}=H(-k)$ with antiunitary $\Theta^2=-I$. On a symmetric mesh run the loop along $u$ from $u=0$. Define $w(k)$ by $\Theta X(k)=X(-k)w(k)$. The dual $Y$ has the same unitary sewing matrix because $P$ transforms with $H$.
 
-Reversal carries each link to its complex conjugate in the sewn frames and reverses the loop orientation. Hence $W(-v)=w(0,v)W(v)^T w(0,v)^\dagger$. At $v=0,\pi$, $w$ is antisymmetric. A two by two matrix satisfying this condition is scalar. Lift $\phi(v)=\arg\det W(v)$ continuously from $0$ to $\pi$ and compute
+Reversal conjugates each link in the sewn frames and reverses the orientation of the loop. Thus $W(-v)=w(0,v)W(v)^T w(0,v)^\dagger$. At $v=0,\pi$ the sewing matrix is antisymmetric. For a single pair this forces $W$ to be scalar. Lift $\phi(v)=\arg\det W(v)$ continuously from $0$ to $\pi$ and compute
 \begin{equation}
  d(v)=\tfrac12 e^{-i\phi(v)/2}\tr W(v),\qquad
  (-1)^\nu=d(0)d(\pi).
  \label{eq:parity}
 \end{equation}
-The reduced loop lies in $SU(2)$, so $d$ is real and its endpoints are $\pm1$. Changing the initial lift flips both signs together. Plotting $d(0)d(v)$ fixes the initial value at $+1$. Opposite endpoints give the odd partner switch [6]. No individual band needs a label.
+The reduced loop lies in $SU(2)$, so $d$ is real and its endpoints are $\pm1$. A different initial lift flips both signs. Opposite signs give the odd partner switch [5].
 
-\hs{Why these are the usual bulk indices}
-The simplest control replaces $Y$ by $X$, using only the right subspace. Interpolate from that choice to the spectral dual with $Y_s=X+s(Y-X)$ for $0\le s\le1$. Duality and sewing persist. In the continuum the polar link is $I-\mathcal B_s+O(|dk|^2)$ with
-\[
- D_s=Y_s^\dagger dX,\qquad \mathcal B_s=(D_s-D_s^\dagger)/2 .
-\]
-The winding cannot change along this path. For one pair a continuous determinant lift exists on the whole $(s,v)$ rectangle, pinning the two endpoint signs. This connects Eq.~(\ref{eq:parity}) to the ordinary right-subspace Wilson test. A real line gap also permits flattening $H$ to $I-2P$ [7]. The path from $P$ to $Q=XX^\dagger$ through $(1-s)P+sQ$ stays idempotent since $PQ=Q$ and $QP=P$.
+The frame in Eq.~(\ref{eq:graph}) fails a more basic check. Define $w_R$ by $\Theta R(k)=R(-k)w_R(k)$. At the zone center its singular values are $3$ and $1/3$. Time reversal is intact in the Hamiltonian, yet the Euclidean norm of these coefficients is not preserved. Scalar endpoints alone cannot validate the test.
 
-\hs{Checks on a finite mesh}
-For $F_s$ before taking its polar factor, a positive $\sigma_{\min}(F_0)-\|F_1-F_0\|_2$ on each edge guarantees invertibility for every $s$. Check phase resolution separately. Refine in both directions, monitor $|\varphi_k|$ and the steps of the lifted determinant phase, and verify scalar endpoints before reading a sign. A coarse mesh can return a perfectly integral wrong answer.
+\hs{When is the bare parity reliable?}
+Suppose the dual frames already have unitary patch transitions and the same unitary time-reversal sewing. Then $R_s=Rg^{-s/2}$ and $L_s=Lg^{s/2}$ retain both properties as $s$ goes from zero to one. The endpoint signs of the continuum loops stay fixed throughout this deformation. This explains how different Wilson spectra can still give the same parity.
 
-\sheet{4}{Two tests that a finer mesh cannot fix}\label{pg:jordan}
-\hs{What if the two bands are distinct?}
-The flat pair allowed arbitrary mixing. Keep $R_0,L_0$ from the first example and set $b=(1-\cos v)/2$. With $U=e^{J\cos u}$, choose
-\[
- A=-I+\tfrac13(\sin u+i\sin^2v)U\tau_zU^\dagger,\qquad H=\begin{pmatrix}A&a(I-A)\\0&I\end{pmatrix}.
-\]
-The two occupied energies now coincide only at the four time-reversal invariant momenta. The projector is still constant. The columns of $R_0U$ and $L_0U$ are individual eigenvectors. Multiply them by $D$ and $D^{-1}$ as before, this time with $\cosh h=3+b\sin u$. Only their normalizations change.
-
-In the average the two logarithmic derivatives of $D$ cancel. The generator integrates to $J\oint\cosh h\,d(\cos u)=-\pi bJ$. Consequently $W_{\rm bare}=e^{\pi bJ}$ again ends at $-I$. The corrected product is $I$ on every mesh. Even unit column norms alone are insufficient in the flat example. Postmultiply its $R$ by $V/\sqrt{\cosh h}$ and $L$ by $\sqrt{\cosh h}\,V$, with $V=(I+J)/\sqrt2$. Each right column now has norm one and the same false sign survives.
-
-\hs{What if there is no eigenbasis anywhere?}
-Let $\sigma_i$ act on two orbitals. Take two equal Chern insulators and allow tunneling in only one direction,
+\hs{An integer from oriented plaquettes}
+For any rank, let $U_u(k)$ and $U_v(k)$ transport forward from $k=(u,v)$ by one step. Follow $+u,+v,-u,-v$ around each cell. Using principal phases, the lattice Chern number [6] is
 \begin{equation}
- K_m=-2\sin v\,\sigma_x+2\sin u\,\sigma_y+(m+2\cos u+2\cos v)\sigma_z,\qquad
- H_J=\begin{pmatrix}K_m&\gamma M\\0&K_m\end{pmatrix},
- \label{eq:jordan}
+ \varphi_k=\arg\det\!\big[U_v(k)^\dagger U_u(k+\hat v)^\dagger U_v(k+\hat u)U_u(k)\big],\qquad
+ C=\frac{1}{2\pi}\sum_k\varphi_k .
+ \label{eq:chern}
 \end{equation}
-where $M=I+\sigma_x/2$ is positive definite. Away from the gap closings, each eigenvalue $E$ occurs twice. Let $p$ be its normalized eigenvector in $K_m$. For an eigenvector of $H_J$ the lower component must be $cp$. The upper equation requires $\gamma c\,p^\dagger M p=0$. Thus $c=0$ for $\gamma\ne0$. Exactly one eigenvector survives per energy at every momentum.
+Interior links cancel along each strip. On a sufficiently fine mesh, $C$ is minus the winding of $\det W(v)$ as $v$ increases. The lower band of $\boldsymbol d\cdot\boldsymbol\sigma$ carries the degree of $\boldsymbol d/|\boldsymbol d|$ in this convention.
 
-For a Jordan block $EI+N$ with $N^2=0$, the resolvent is $I/(z-E)+N/(z-E)^2$. Only the first term contributes to Eq.~(\ref{eq:riesz}). It returns the identity on both dimensions of the block.
-\panel{jordan}{.89}{2}{A. Each branch at $m=\gamma=1$ is a size-two Jordan block. B. The occupied cluster on a $48^2$ mesh at $\gamma=1$. Dots show 38 gapped masses. Open circles mark the one-sided limits at the three gap closings.}
+Why can the bare average still give the correct integer? The trace of its generator transforms as
+\[
+ i\,\operatorname{Im}\tr A\ \longmapsto\ i\,\operatorname{Im}\tr A+i\,d\arg\det G .
+\]
+This is the correct determinant phase law in smooth patches with consistent transitions. A partner switch can disappear while the determinant stays one, as in Fig.~1.
 
-Turning $\gamma$ down to zero leaves all energies fixed. The four zeros of the in-plane field have chiralities $(+,-,-,+)$ and masses $(m+4,m,m,m-4)$. Each copy contributes half the signed sum, so
+\hs{Why the correction preserves the usual indices}
+Using just the orthonormal right frame gives a useful control. Connect it to the dual prescription by $Y_s=X+s(Y-X)$ for $0\le s\le1$. Duality and unitary sewing persist. The continuum connections are the anti-Hermitian parts of $Y_s^\dagger dX$. The determinant winding cannot change. A continuous lift exists on the whole $(s,v)$ rectangle for one pair, pinning its endpoint signs. This is consistent with real line gap flattening [7]. In particular $P$ deforms to $Q=XX^\dagger$ through the idempotents $(1-s)P+sQ$ since $PQ=Q$ and $QP=P$.
+
+Write $F_s$ for Eq.~(\ref{eq:link}) with $Y_s$. The bound $\sigma_{\min}(F_0)>\|F_1-F_0\|_2$ on every edge guarantees invertibility throughout the interpolation. Check phase resolution separately by refining both directions and monitoring the plaquette fluxes and the steps of the lifted determinant phase.
+
+\sheet{4}{The same failure on a honeycomb lattice}\label{pg:song}
+\hs{A second published doublet}
+The optical model of Song et al. [8] looks different from the square lattice. In Eq. (2) of Ref.~[8], group the spins into blocks and act on the lower block by $\sigma_z$. The result is exactly Eq.~(\ref{eq:model}) with a different $h$. In the periodic coordinates $u=(\sqrt3 k_y+k_x)/2$, $v=(\sqrt3 k_y-k_x)/2$, Fig. 1(c,d) of Ref.~[8] gives
+\[
+ d_x+i d_y=1+e^{iu}+e^{iv},\qquad
+ d_z=0.10[\sin(u-v)-\sin u+\sin v],\qquad
+ \gamma=0.9(3\sqrt3)(0.05).
+\]
+Here $\min E=0.1132475\ldots$. The Hamiltonian admits $\Theta=(-i\tau_y\otimes\sigma_z)K$, distinct from the bosonic operation in the paper's $PT$ symmetry. The two valleys have opposite mass signs. Decreasing $\gamma$ to zero again gives $\nu=1$.
+
+The same elimination yields $\mathcal B_{\rm bare}=0$. In the corrected frame the vector $\boldsymbol d$ traces $(2+\cos u,\sin u,0)$ at $v=0$ and $(\cos u,\sin u,-0.20\sin u)$ at $v=\pi$. Only the second curve encloses the origin in its plane. The corrected signs are now $(+,-)$.
+\panel{missed}{.89}{2}{Reduced traces at 384 steps per period. The bare sign product is positive even for the indicated unit columns. After correction both frames give the same negative sign product. These are our tests of the link on published models. The apparent trivial phases arise from our choice of frames.}
+
+\hs{Why unit column norms are insufficient}
+Multiply $R,L$ by a common unitary $V$ before normalizing each right column and inversely scaling its dual. In the square model take the $\sigma_y$ eigenbasis. In the honeycomb model take $V=\exp[i\sigma_x\arctan(0.10(1-\cos v))/2]$. At $v=0,\pi$ the norms agree, adding only a real logarithmic derivative along $u$. The bare trace connection vanishes throughout. For $N=12,24,48,96,192,384$ both choices give an apparent $\nu=0$. Corrected and right-only links give $\nu=1$.
+
+\hs{Does taking the original product help?}
+For Eq.~(\ref{eq:graph}) the exact step is Hermitian,
 \begin{equation}
- C_J=\sgn(m+4)-2\sgn m+\sgn(m-4),\qquad m\ne-4,0,4 .
- \label{eq:mass}
+ F^{\rm bare}_{ji}=\frac{(E_i+E_j)^2 I+(E_i-E_j)(h_i-h_j)}{4E_iE_j}.
+ \label{eq:finite}
 \end{equation}
-At $m=\gamma=1$ every mesh from $24^2$ to $192^2$ gives $C_J=-2$. The smallest link singular value rises from $0.963$ to $0.9994$. No displacement of the mesh could have supplied the missing eigenvectors.
+All tested steps are positive, so their polar factors are $I$. For the square lattice this holds at any spacing. Set $S=E_i+E_j$. Then $|E_i-E_j|\le S-0.8$ and $\|h_i-h_j\|\le S+0.6$, so the scalar term dominates. Its unmodified product has zero eigenphases. At fixed $v$ the $\sigma_y$ term cancels and the $\sigma_z$ coefficient is nonnegative since $E^2$ grows with $d_z$. A Hadamard rotation makes each link real with nonnegative entries, positive diagonal and positive determinant. Their product has the same properties, hence two positive eigenvalues.
 
-\sheet{5}{Revisiting the Kane-Mele model}\label{pg:hou}
+\sheet{5}{Two transitions in the Kane-Mele model}\label{pg:hou}
 \hs{Do both transitions survive?}
-Hou, Wu and Zhang [1] used Eq.~(\ref{eq:bare}) to study two opposite transitions. We can check both with the same four parameter sets as in Fig. 1 of Ref.~[1]. Use sublattice matrices $\sigma_i$, spin matrices $\tau_i$, hopping one and $\Theta=(I\otimes J)K$. Write $q=\sqrt3 k_y/2$, $u=q+k_x/2$, $v=q-k_x/2$, $c_u=\cos u$ and $s_u=\sin u$, with the same notation for $v$. Use the periodic orbital basis
+Hou, Wu and Zhang [2] used Eq.~(\ref{eq:bare}) to study two opposite transitions. We can check both with the same four parameter sets as in Fig. 1 of Ref.~[2]. Use sublattice matrices $\sigma_i$, spin matrices $\tau_i$, hopping one and $\Theta=(I\otimes J)K$. Write $q=\sqrt3 k_y/2$, $u=q+k_x/2$, $v=q-k_x/2$, $c_u=\cos u$ and $s_u=\sin u$, with the same notation for $v$. Use the periodic orbital basis
 \begin{equation}
  H=x\sigma_x+y\sigma_y+\sigma_z(m+B\tau_z)+rV-i\lambda_{23}\sigma_x\tau_x+i\lambda_{14}\sigma_z\tau_y,
  \label{eq:hou}
@@ -210,7 +206,7 @@ Hou, Wu and Zhang [1] used Eq.~(\ref{eq:bare}) to study two opposite transitions
  V=\sigma_y\big[(1-\tfrac12(c_u+c_v))\tau_x+\tfrac{\sqrt3}{2}(c_u-c_v)\tau_y\big]
  +\tfrac12\sigma_x\big[(s_u+s_v)\tau_x-\sqrt3(s_u-s_v)\tau_y\big].
 \]
-Here $m$ is the staggered potential and $r$ the Rashba strength. One detail matters for reproducibility. Directed hopping in Ref.~[1] gives $B=0.12[\sin k_x-2\sin(k_x/2)\cos q]$. The printed $d_{15}$ in Appendix A has $\cos(k_x/2)$ in the second term. That would give $B(0)=-0.24$ and break time reversal. We use the odd hopping in this reconstruction.
+Here $m$ is the staggered potential and $r$ the Rashba strength. One detail matters for reproducibility. Directed hopping in Ref.~[2] gives $B=0.12[\sin k_x-2\sin(k_x/2)\cos q]$. The printed $d_{15}$ in Appendix A has $\cos(k_x/2)$ in the second term. That would give $B(0)=-0.24$ and break time reversal. We use the odd hopping in this reconstruction.
 
 {\small
 \begin{center}
@@ -227,14 +223,74 @@ Panel & $m$ & $r$ & $\lambda_{23}$ & $\lambda_{14}$ & $d(0)d(\pi)$ & $\nu$ \\
 \end{center}}
 \panel{hou}{.94}{3}{Reduced traces at $N=192$ with $d(0)=1$. In (d) the two paths differ inside the half zone and agree at both ends.}
 
-Both transitions survive at $N=48,96,192$ and $s=0,1/4,1/2,3/4,1$. The link bound exceeds $0.554$ and every determinant step is below $1.64$ radians. At $N=48$ random local $GL(2,\mathbb C)$ changes preserve the loops to $7\times10^{-15}$ per entry after base-frame alignment.
+Both transitions survive the interpolation $Y_s=X+s(Y-X)$ at $N=48,96,192$ and $s=0,1/4,1/2,3/4,1$. The link bound exceeds $0.554$ and every determinant step is below $1.64$ radians. At $N=48$ random local $GL(2,\mathbb C)$ changes preserve the loops to $7\times10^{-15}$ per entry after base-frame alignment.
 
 \hs{Putting a defective point on the loop}
 In (c) choose $q=\pi/2$ and $k_x=\arcsin(5/12)$. Then $B=0.05$ and $M=0.05(\tau_z+i\tau_y)$ obeys $M^2=0$ with $M\ne0$. Squaring gives $H^2-(x^2+y^2+m^2)I_4=2m I\otimes M$. The level $E_-=-2.197298$ has just one eigenvector. Inserting this point and its longitudinal reflection into the $N=96$ calculation gives $\|P\|_2=1.00026$ at the defect, a minimum link singular value of $0.9885$ and $\nu=1$.
 
-\sheet{6}{Through an exceptional loop}\label{pg:xu}
+\sheet{6}{Can a trivial system look topological?}\label{pg:rescale}
+\hs{A test with two distinct occupied energies}
+Return to panel (d) of Fig.~3. Write $z=x+iy$ and $\alpha=0.12$ for the coefficient in $B$. Here $m=0.1$ and $\lambda=\lambda_{14}=0.4$. Equation~(\ref{eq:hou}) reduces to
+\begin{equation}
+ H=x\sigma_x+y\sigma_y+\sigma_z(m+B\tau_z+i\lambda\tau_y).
+ \label{eq:onsite}
+\end{equation}
+Since $\lambda>\max |B|=3\sqrt3(0.06)$, the two occupied energies $-E_\pm$ are distinct. Set $d_\pm=m\pm i\sqrt{\lambda^2-B^2}$ and $E_\pm=\sqrt{|z|^2+d_\pm^2}$ with positive real parts. Scaling $z$ and $B$ to zero preserves $\operatorname{Re}E_\pm\ge m$ and time reversal. The system is trivial, as reported in Ref.~[2].
+
+\hs{Rescale the two eigenvectors without mixing them}
+Let $\eta=-\operatorname{atanh}(B/\lambda)$, $S=e^{\eta \tau_x/2}$, and let $\ket{\pm y}=(1,\pm i)^T/\sqrt2$ denote the eigenvectors of $\tau_y$. A periodic dual pair is
+\[
+ p_\pm=\sqrt{\frac{E_\pm+d_\pm}{2E_\pm}}\begin{pmatrix}-z^*/(E_\pm+d_\pm)\\1\end{pmatrix},\qquad
+ R_\pm=p_\pm\otimes S\ket{\pm y},\qquad L_\pm=p_\mp\otimes S^{-1}\ket{\pm y}.
+\]
+Write $N_p=p_\pm^\dagger p_\pm$, the same for both signs. Multiply $R_\pm$ by $e^{\pm f/2}$ and $L_\pm$ by $e^{\mp f/2}$. To construct a false positive deliberately, choose the smooth real function
+\[
+ \sinh f=\frac{\lambda}{\alpha N_p}\big(1-B^2/\lambda^2\big)\cos u .
+\]
+Let $\rho_i$ act on the two band labels. Before rescaling, the off-diagonal part of $L^\dagger dR$ is $N_p\rho_y\,d\eta/2$. Rescaling weights its two entries by $e^{\mp f}$. The anti-Hermitian diagonal part is scalar, leaving $i\rho_x N_p\sinh f\,d\eta/2$ as the traceless generator. Removing the common phase, the loop is $\exp[-i\rho_x\theta(v)]$ with
+\begin{equation}
+ \theta(v)=-\frac{1}{2\alpha}\oint \cos u\,dB
+ =\frac{\pi}{2}(1-\cos v).
+ \label{eq:fake}
+\end{equation}
+The continuum endpoints are $+I,-I$, an apparent odd switch. The rescaling spoils unitary sewing. The unscaled bare pair gives even parity. The corrected pair gives even parity in both frames.
+\panel{extra}{.89}{4}{A. The rescaled bare average gives a false odd sign while the corrected endpoints agree. B. Maximum entrywise deviation from $-I$ at the final endpoint for the bare polar calculation.}
+
+For the bare links the endpoint error falls from $0.0312$ at $N=48$ to $3.08\times10^{-5}$ at $N=1536$. Refining the mesh brings the answer closer to the wrong sign. The corrected error stays below $5\times10^{-14}$. Only the normalization of the two eigenvectors has changed. Every energy and spectral projector stays fixed.
+
+\sheet{7}{When an eigenvector is missing}\label{pg:jordan}
+\hs{Start with the whole occupied subspace}
+At the defect in panel (c) of Fig.~3, the matrix of ordinary eigenvectors loses rank. No change of metric can supply the missing column. Choose a contour enclosing just the isolated cluster and evaluate its spectral projector [9]
+\begin{equation}
+ P=\frac{1}{2\pi i}\oint (zI-H)^{-1}\,dz .
+ \label{eq:riesz}
+\end{equation}
+For a real line gap at zero, select $\operatorname{Re}E<0$. Start at $Z=H$, iterate $Z\leftarrow(Z+Z^{-1})/2$ to the matrix sign and set $P=(I-Z)/2$. Check its rank, $P^2=P$ and $[H,P]=0$.
+
+Take the leading $r$ left singular vectors of $P$ as columns of $X$. Set $Y=P^\dagger X$. This uses the full generalized eigenspace even when ordinary eigenvectors are missing. Resume at Eq.~(\ref{eq:link}).
+
+\hs{What if there is no eigenbasis anywhere?}
+Let $\sigma_i$ act on two orbitals. Take two equal Chern insulators and allow tunneling in only one direction,
+\begin{equation}
+ K_m=-2\sin v\,\sigma_x+2\sin u\,\sigma_y+(m+2\cos u+2\cos v)\sigma_z,\qquad
+ H_J=\begin{pmatrix}K_m&\gamma M\\0&K_m\end{pmatrix},
+ \label{eq:jordan}
+\end{equation}
+where $M=I+\sigma_x/2$ is positive definite. Away from the gap closings, each eigenvalue $E$ occurs twice. Let $p$ be its normalized eigenvector in $K_m$. For an eigenvector of $H_J$ the lower component must be $cp$. The upper equation requires $\gamma c\,p^\dagger M p=0$. Thus $c=0$ for $\gamma\ne0$. Exactly one eigenvector survives per energy at every momentum.
+
+For a Jordan block $EI+N$ with $N^2=0$, the resolvent is $I/(z-E)+N/(z-E)^2$. Only the first term contributes to Eq.~(\ref{eq:riesz}). It returns the identity on both dimensions of the block.
+\panel{jordan}{.89}{5}{A. Each branch at $m=\gamma=1$ is a size-two Jordan block. B. The occupied cluster on a $48^2$ mesh at $\gamma=1$. Dots show 38 gapped masses. Open circles mark the one-sided limits at the three gap closings.}
+
+Turning $\gamma$ down to zero leaves all energies fixed. The four zeros of the in-plane field have chiralities $(+,-,-,+)$ and masses $(m+4,m,m,m-4)$. Each copy contributes half the signed sum, so
+\begin{equation}
+ C_J=\sgn(m+4)-2\sgn m+\sgn(m-4),\qquad m\ne-4,0,4 .
+ \label{eq:mass}
+\end{equation}
+At $m=\gamma=1$ every mesh from $24^2$ to $192^2$ gives $C_J=-2$. The smallest link singular value rises from $0.963$ to $0.9994$. No displacement of the mesh could have supplied the missing eigenvectors.
+
+\sheet{8}{Through an exceptional loop}\label{pg:xu}
 \hs{The question left in Appendix B}
-Xu et al. [2] explained why the two overlap terms fail to transform together. They used a covariant biorthogonal construction and obtained a Chern number by avoiding exceptional points on the mesh. At the end of their discussion of Eq.~(B19) they asked how to proceed if those points cannot be avoided. The optical lattice in Fig. 2(f) of Ref.~[2] provides a direct test.
+Xu et al. [4] explained why the two overlap terms fail to transform together. They used a covariant biorthogonal construction and obtained a Chern number by avoiding exceptional points on the mesh. At the end of their discussion of Eq.~(B19) they asked how to proceed if those points cannot be avoided. The optical lattice in Fig. 2(f) of Ref.~[4] provides a direct test.
 
 In the basis of their Eq.~(3), with both hopping scales set to one and $J=-i\tau_y$, take
 \begin{equation}
@@ -253,7 +309,7 @@ On $\alpha=\pm1$ we have $M^2=0$ and $M\ne0$. The anticommutation of $M$ with $J
  H^2-(h^2+|\beta|^2)I_4=2h\,\diag(M,-M).
 \]
 The right-hand side is nilpotent of rank two. Each sign of the energy has a Jordan block. For instance, at $(k_x,k_y)=(2\pi/3,0)$ the occupied energy is $-\sqrt{3+2i}$. The two occupied states coalesce while the line gap to the other pair stays open.
-\panel{xu}{.91}{4}{A. Twelve vertices on the exceptional loop of the $192^2$ mesh, in the centered folded zone. B. The plaquette phase divided by $(2\pi/N)^2$ is smooth across the same loop, marked by the dashed line.}
+\panel{xu}{.91}{6}{A. Twelve vertices on the exceptional loop of the $192^2$ mesh, in the centered folded zone. B. The plaquette phase divided by $(2\pi/N)^2$ is smooth across the same loop, marked by the dashed line.}
 
 {\small
 \begin{center}
@@ -268,10 +324,10 @@ $N$ & Defective vertices & $\min\sigma_{\min}(F)$ & $\max|\varphi_k|$ & $C$ \\
 \bottomrule
 \end{tabular}
 \end{center}}
-\sheet{7}{Putting 520 points on the loop}\label{pg:stress}
+\sheet{9}{Putting 520 points on the loop}\label{pg:stress}
 \hs{Which part of the algorithm matters?}
 A shift of $0.317$ cells along each axis misses the loop and still yields $C=-1$. At zero shift both right-only links and the phases of $\det(Y_j^\dagger X_i)$ give $-1$ too. The projector restores the missing dimension in all three methods. The Gram factor fixes the separate problem of averaging the overlaps.
-\panel{checks}{.90}{5}{A. Conditioning near $(2\pi/3,0)$. B. The optical lattice and Jordan determinants wind once and twice, giving $C=-1$ and $-2$ with our orientation.}
+\panel{checks}{.90}{7}{A. Conditioning near $(2\pi/3,0)$. B. The optical lattice and Jordan determinants wind once and twice, giving $C=-1$ and $-2$ with our orientation.}
 At an offset of $10^{-12}$ the matrix of normalized right eigenvectors has condition number $9.8\times10^5$. Forming its Gram matrix would square this number. The projector has norm $1.423$.
 
 \hs{Sampling the exceptional loop on purpose}
@@ -300,9 +356,9 @@ Set $h=1+it$ and $\Delta=it$ and lower $t$ from one to zero. The squared energie
 \]
 For $|\alpha|\le t$ the bracket has real part one, excluding nonpositive real $E^2$. Otherwise, at $t>0$ a real $E^2$ requires $|\alpha|=\sqrt{1+t^2}$. Here $\cos k_x+\cos k_y=\alpha/2$ implies $|\beta|^2\ge4[1-(1-|\alpha|/2)^2]\ge3>t^2$. At $t=0$ one cannot have both $\beta=0$ and $|\alpha|=1$.
 
-The gap stays open. At $t=0$ components one and four give $K_1(k_x,k_y)$ of Eq.~(\ref{eq:jordan}). The other block is shifted by $(\pi,\pi)$. Together they cover the unfolded zone once, giving $C=-1$ by Eq.~(\ref{eq:mass}) for a single copy.
+The gap stays open. At $t=0$ components one and four give $K_1(k_x,k_y)$ of Eq.~(\ref{eq:jordan}). The other block is shifted by $(\pi,\pi)$. Together they cover the unfolded zone once, giving $C=-1$, half of Eq.~(\ref{eq:mass}) at $m=1$.
 
-\sheet{8}{What does the average keep?}\label{pg:geometry}
+\sheet{10}{What does the average keep?}\label{pg:geometry}
 \hs{A reason to keep both directions}
 If the integer or the parity is all we need, the orthonormal right subspace already suffices. Why keep a dual frame? Write $T_{ji}=Y_j^\dagger X_i$ for forward biorthogonal transport and $T_{ij}=Y_i^\dagger X_j$ for the reverse. Ask for a single unitary step whose forward and reverse actions best approximate both,
 \begin{equation}
@@ -312,34 +368,33 @@ If the integer or the parity is all we need, the orthonormal right subspace alre
 \end{equation}
 Completing the square gives $2\|U-(T_{ji}+T_{ij}^\dagger)/2\|_F^2$ plus a constant. For a nonsingular average the unique minimizer is precisely the polar factor of Eq.~(\ref{eq:link}). This gives the two directions equal weight in the chosen physical inner product.
 
-\hs{The same right subspace can have different Wilson phases}
-On a circle take a constant Hermitian two by two matrix $B$ and set
-\[
- X=\frac{1}{\sqrt2}\begin{pmatrix}I\\e^{ik}I\end{pmatrix},\qquad
- Z=\frac{1}{\sqrt2}\begin{pmatrix}-I\\e^{ik}I\end{pmatrix},\qquad Y=X+ZB.
-\]
-Then $P=XY^\dagger$ is idempotent, and $H=I_4-2P$ has energies $\pm1$. Varying $B$ moves the complementary subspace while leaving the occupied right subspace fixed. Since $Y^\dagger\partial_kX=i(I+B)/2$, the two continuum loops are
+\hs{What changes when the right subspace stays fixed?}
+On a circle take $X=(I,e^{ik}I)^T/\sqrt2$, $Z=(-I,e^{ik}I)^T/\sqrt2$ and $Y=X+ZB$ for a constant Hermitian matrix $B$. Then $Y^\dagger\partial_k X=i(I+B)/2$. The continuum loops are
 \[
  W_{\rm right}=-I,\qquad W_{\rm sym}=-e^{-i\pi B}.
 \]
-For $B=0.6\tau_x+0.8\tau_z$ the second loop is $+I$. This change is geometric. Unlike the rescaling in Fig.~1, it changes the spectral projector itself.
+For $B=0.6\tau_x+0.8\tau_z$ the second loop is $+I$. Varying $B$ moves the complement of the right subspace and changes $P=XY^\dagger$. The rescaling in Fig.~4 leaves $P$ fixed.
 
-\hs{The small amount of geometry behind the prescription}
+\hs{The continuum connection}
 In arbitrary right coordinates with $A=L^\dagger dR$ the continuum connection is
 \begin{equation}
  \mathcal B=\tfrac12\big(A-g^{-1}A^\dagger g+g^{-1}dg\big),\qquad
  d g=\mathcal B^\dagger g+g\mathcal B .
  \label{eq:metric}
 \end{equation}
-The second identity expresses conservation of the right norm. The construction gives a unitary representative for familiar bulk invariants. It discards amplification. It also requires a separated cluster. An exceptional point inside the cluster is harmless for the projector, while a collision across the chosen gap removes the premise of the calculation.
+The second identity expresses conservation of the right norm. The construction computes the familiar bulk invariants and discards amplification. It requires a separated cluster. An exceptional point inside that cluster preserves the projector. A collision across the chosen gap removes the premise of the calculation.
+
+For a numerical check, repeat the calculation after rescaling each right eigenvector by a smooth positive function and dividing its left partner by the same function. On a fixed mesh, the corrected Wilson eigenvalues must agree to numerical precision. Figures 1, 2 and 4 show why testing only mesh convergence can miss the problem.
 
 \hs{References}
 {\small\parskip=1.2pt
-[1] J. Hou, Y.-J. Wu and C. Zhang, \href{https://doi.org/10.1103/PhysRevB.103.205110}{Phys. Rev. B \textbf{103}, 205110 (2021)}. Symmetric Wilson link and two Kane-Mele transitions.\par
-[2] Z.-C. Xu, Z. Zhou, E. Cheng, L.-J. Lang and S.-L. Zhu, \href{https://doi.org/10.1007/s11433-022-1898-7}{Sci. China Phys. Mech. Astron. \textbf{65}, 283011 (2022)}. Optical lattice and the discussion after Eq. (B19) in arXiv:2201.01216v3.\par
+[1] W. B. Rui, Y. X. Zhao and A. P. Schnyder, \href{https://doi.org/10.1103/PhysRevB.99.241110}{Phys. Rev. B \textbf{99}, 241110(R) (2019)}. Square lattice in Fig. 1(a,b) and Eqs. (S1) to (S3).\par
+[2] J. Hou, Y.-J. Wu and C. Zhang, \href{https://doi.org/10.1103/PhysRevB.103.205110}{Phys. Rev. B \textbf{103}, 205110 (2021)}. Symmetric Wilson link and two Kane-Mele transitions.\par
 [3] T. Ohashi, S. Kobayashi and Y. Kawaguchi, \href{https://doi.org/10.1103/PhysRevA.101.013625}{Phys. Rev. A \textbf{101}, 013625 (2020)}. Symmetrized Berry connection, Eq. (42).\par
-[4] T. Kato, \href{https://doi.org/10.1007/978-3-642-66282-9}{Perturbation Theory for Linear Operators, Springer}. Spectral projections for eigenvalue groups.\par
-[5] T. Fukui, Y. Hatsugai and H. Suzuki, \href{https://doi.org/10.1143/JPSJ.74.1674}{J. Phys. Soc. Jpn. \textbf{74}, 1674 (2005)}. Chern numbers on a mesh.\par
-[6] R. Yu, X. L. Qi, A. Bernevig, Z. Fang and X. Dai, \href{https://doi.org/10.1103/PhysRevB.84.075119}{Phys. Rev. B \textbf{84}, 075119 (2011)}. Wilson loops and partner switching.\par
-[7] K. Kawabata, K. Shiozaki, M. Ueda and M. Sato, \href{https://doi.org/10.1103/PhysRevX.9.041015}{Phys. Rev. X \textbf{9}, 041015 (2019)}. Line gaps and Hermitian flattening.\par}
+[4] Z.-C. Xu, Z. Zhou, E. Cheng, L.-J. Lang and S.-L. Zhu, \href{https://doi.org/10.1007/s11433-022-1898-7}{Sci. China Phys. Mech. Astron. \textbf{65}, 283011 (2022)}. Optical lattice and the discussion after Eq. (B19) in arXiv:2201.01216v3.\par
+[5] R. Yu, X. L. Qi, A. Bernevig, Z. Fang and X. Dai, \href{https://doi.org/10.1103/PhysRevB.84.075119}{Phys. Rev. B \textbf{84}, 075119 (2011)}. Wilson loops and partner switching.\par
+[6] T. Fukui, Y. Hatsugai and H. Suzuki, \href{https://doi.org/10.1143/JPSJ.74.1674}{J. Phys. Soc. Jpn. \textbf{74}, 1674 (2005)}. Chern numbers on a mesh.\par
+[7] K. Kawabata, K. Shiozaki, M. Ueda and M. Sato, \href{https://doi.org/10.1103/PhysRevX.9.041015}{Phys. Rev. X \textbf{9}, 041015 (2019)}. Line gaps and Hermitian flattening.\par
+[8] A. Y. Song et al., \href{https://doi.org/10.1103/PhysRevLett.125.033603}{Phys. Rev. Lett. \textbf{125}, 033603 (2020)}. Optical model in Eq. (2) and Fig. 1(c,d).\par
+[9] T. Kato, \href{https://doi.org/10.1007/978-3-642-66282-9}{Perturbation Theory for Linear Operators, Springer}. Spectral projections for eigenvalue groups.\par}
 \end{document}

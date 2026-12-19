@@ -3,22 +3,31 @@
   "source": "Wilson_loops.tex",
   "title": "Fixing the biorthogonal Wilson loop",
   "date": "2026-12-19",
+  "updated": "2026-12-19",
   "topics": ["Quantum Physics", "Topological Insulator"],
-  "summary": "A constant Hamiltonian can appear to switch Kramers partners. Two changes to the calculation remove this false signal and let the loop pass directly through exceptional points.",
-  "firstSection": "A false winding",
-  "preview": "false_sign",
+  "summary": "A quantum spin Hall insulator can have a completely flat Wilson spectrum if we average left and right overlaps in the wrong basis. A single change of frame restores the missing partner switch.",
+  "firstSection": "The missing partner switch",
+  "preview": "rui",
   "figures": {
-    "false_sign": {
-      "src": "./calc/false_sign.png",
-      "alt": "In a flat system the bare Wilson phases move to opposite pi endpoints and the half trace goes to minus one. After correction both phases stay at zero."
+    "rui": {
+      "src": "./calc/rui.png",
+      "alt": "Only the first of the two square-lattice circles encloses the origin. The bare phases stay at zero while the corrected pair connects pi to zero."
     },
-    "jordan": {
-      "src": "./calc/jordan.png",
-      "alt": "Each energy has a Jordan block at every momentum. The Chern number changes from zero to two, minus two and zero across the three critical masses."
+    "missed": {
+      "src": "./calc/missed.png",
+      "alt": "In the square and honeycomb models, bare traces miss the switch even with normalized columns. Both corrected traces connect opposite signs."
     },
     "hou": {
       "src": "./calc/hou.png",
       "alt": "Four reduced Wilson traces give even, odd, odd and even parity in the non-Hermitian Kane-Mele model."
+    },
+    "extra": {
+      "src": "./calc/extra.png",
+      "alt": "A rescaling changes the bare endpoint sign for the trivial Kane-Mele phase. Mesh refinement brings the rescaled endpoint closer to minus the identity."
+    },
+    "jordan": {
+      "src": "./calc/jordan.png",
+      "alt": "Each energy has a Jordan block at every momentum. The Chern number changes from zero to two, minus two and zero across the three critical masses."
     },
     "xu": {
       "src": "./calc/xu.png",

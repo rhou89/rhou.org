@@ -40,7 +40,11 @@ if (references.length) contents.push({ id: 'references', title: 'References' });
       </h1>
       <p class="text-ink-soft mt-5 max-w-3xl text-base leading-8 sm:text-lg">{summary}</p>
       <div class="text-ink-soft mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs leading-5">
-        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        {
+          updated?.getTime() !== date.getTime() && (
+            <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+          )
+        }
         {
           updated && (
             <time datetime={updated.toISOString().slice(0, 10)}>Updated {formatDate(updated)}</time>
