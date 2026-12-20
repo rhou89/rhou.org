@@ -1,6 +1,6 @@
 # rhou.org site context
 
-Last consolidated: 2026-12-19
+Last consolidated: 2026-12-20
 
 ## Purpose and positioning
 
@@ -136,11 +136,13 @@ Leave individual methods and model names in the summary or text.
 
 Both notes use the same broad topics and reader template.
 
+- `/notes/su3-qsth/` (posted December 17, revised December 20, 2026)
+  follows the spin doublet through the three-color construction, Hall
+  response and spin-orbit coupling. Version 2 uses eleven sections, nine
+  figures and one table in `research note/SU3_QSTH/`.
 - `/notes/biorthogonal-wilson-loops/` (revised December 19, 2026) opens
   with the Rui square lattice. Version 2 uses ten sections, seven figures
   and three tables in `research note/Wilson_loops/`.
-- `/notes/su3-qsth/` (December 17, 2026) uses the author's TeX and six
-  figures in `research note/SU3_QSTH/`.
 
 Each `research note/*/note.json` supplies the slug, dates, topics, title,
 lead, first section heading and image metadata. Commit only this manifest,

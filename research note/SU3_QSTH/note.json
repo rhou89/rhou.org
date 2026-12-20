@@ -4,8 +4,8 @@
   "title": "From a spin doublet to a three-color quantum spin-tensor Hall insulator",
   "date": "2026-12-17",
   "topics": ["Quantum Physics", "Topological Insulator"],
-  "summary": "Two ways of pairing the same four edge channels protect a three-color flow. Their product separates the channels into two Kramers sectors.",
-  "firstSection": "From a doublet to three colors",
+  "summary": "The original quantum spin-tensor Hall (QSTH) model uses a helical doublet within a spin-1 triplet to produce a quantized quadrupole Hall response with no charge or spin Hall current. In our three-color model, two synthetic time reversals jointly protect two helical pairs even as spin-orbit coupling continuously tunes the tensor Hall conductivity.",
+  "firstSection": "From a single helical pair to three colors",
   "preview": "pairing",
   "figures": {
     "pairing": {
@@ -20,6 +20,18 @@
       "src": "./calc/edge.png",
       "alt": "Strip spectra at A through D show zero, one, one and two helical pairs per edge. Lower panels give the decay into the bulk and the color weights at D."
     },
+    "transport": {
+      "src": "./calc/transport.png",
+      "alt": "Maps of the two independent tensor responses and a mass sweep. Two successive gap closings reduce the zz Hall coefficient from two to one and then zero. The xy signal occurs only on the middle plateau."
+    },
+    "soc": {
+      "src": "./calc/soc.png",
+      "alt": "The bulk gap and projected tensor gap stay open as both couplings increase. The Kubo coefficient rises from 2 to 2.946 while the positive projected Chern number remains 2."
+    },
+    "soc_edge": {
+      "src": "./calc/soc_edge.png",
+      "alt": "At equal coupling 1.2, each Wilson spectrum crosses the reference once. Both strip spectra have a helical crossing at pi, with different slopes."
+    },
     "wilson": {
       "src": "./calc/wilson.png",
       "alt": "Wilson loop phases at A through D. The reference line crosses an odd number of branches in neither sector, the positive sector, the negative sector and both sectors respectively."
@@ -32,5 +44,6 @@
       "src": "./calc/flake.png",
       "alt": "Both sectors of a finite sample have high probability along all four boundaries and little weight in the interior."
     }
-  }
+  },
+  "updated": "2026-12-20"
 }
