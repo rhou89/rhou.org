@@ -25,9 +25,9 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 - Production: `https://rhou.org`
 - Repository: `https://github.com/rhou89/rhou.org`
 - Production branch: `main`
-- Current consolidated baseline: `32e0c01`
+- Current consolidated baseline: `bfea063`
 - Last verified Pages run:
-  `https://github.com/rhou89/rhou.org/actions/runs/50553194224`
+  `https://github.com/rhou89/rhou.org/actions/runs/50646516306`
 
 ## Ongoing task log
 
@@ -70,7 +70,7 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | 2026-12-18 | Reworded the interview to lead with the Primary team. Documented the preference for leading with the outlet, host or institution in News.                                   | Formatting, Astro check and 15-page build passed. Verified the revised text, links, filters, metadata and zero overflow in eight WebKit views on Home and News.                                                                       | Deployed in `3e08fd7`. Pages run `50356170683`.             |
 | 2026-12-19 | Added the Wilson loop note to Notes, fixed two external figure references and limited research note commits to web inputs.                                                  | Formatting, Astro check, 16-page build with font warnings, 22 WebKit views with cached fonts. Verified 343 math spans, 5 figures, 84 table cells, 7 DOIs, metadata, filters, anchors, sitemap and no overflow.                        | Deployed in `2e5f675`. Pages run `50535277574`.             |
 | 2026-12-19 | Updated the Wilson loop note to v2, restored the Hermitian term in section 2 and removed duplicate same-day dates.                                                          | Formatting, Astro check, 16-page build with font warnings, 28 WebKit views with cached fonts, 421 math expressions, 7 figures, 3 tables, 9 DOIs and 202 derivative checks.                                                            | Deployed in `32e0c01`. Pages run `50553194224`.             |
-| 2026-12-20 | Updated the SU3_QSTH note to the corrected v2 with the original title, URL and posting date. Added the Hall response and spin-orbit results.                                | Formatting, Astro check, 16-page build with font warnings and 32 WebKit views with cached fonts passed. Matched 513 math expressions, 9 figures, 35 table cells, 8 DOIs and all anchors to the source.                                | local only                                                  |
+| 2026-12-20 | Updated the SU3_QSTH note to the corrected v2 with the original title, URL and posting date. Added the Hall response and spin-orbit results.                                | Formatting, Astro check, 16-page build with font warnings and 32 WebKit views with cached fonts passed. Matched 513 math expressions, 9 figures, 35 table cells, 8 DOIs and all anchors to the source.                                | Deployed in `bfea063`. Pages run `50646516306`.             |
 
 ## Milestones
 
@@ -105,8 +105,19 @@ This protocol is also required by the repository-wide `AGENTS.md`.
 | `5245742` | Launched Research Notes with topic filters and the SU3_QSTH HTML reader.                                               |
 | `2e5f675` | Published the biorthogonal Wilson loop note and restricted research note staging to web inputs.                        |
 | `32e0c01` | Revised the Wilson loop note with the Rui and Song examples and the full section 2 connection.                         |
+| `bfea063` | Published SU3_QSTH v2 with Hall transport, spin-orbit coupling and boundary tests.                                     |
 
 ## Current test baseline
+
+The SU3_QSTH revision in `bfea063` was verified on December 20, 2026.
+
+- Pages run `50646516306` passed build and deploy. CI reported zero Astro
+  diagnostics across 33 files and generated 16 pages with eight site fonts.
+- The deployed source tree matched the tested checkout. The live Notes index
+  placed the revision first. The reader retained the original title and date
+  and showed the December 20 update, eleven sections and nine figures.
+
+### Wilson loop v2
 
 Wilson loop v2 in `32e0c01` was verified on December 19, 2026.
 
